@@ -237,6 +237,14 @@ export default function App() {
         return <TransformationPage summary={summary} loading={summaryLoading} />;
       case 'eda':
         return <EdaPage eda={eda} loading={edaLoading} />;
+      case 'final-dataset':
+        return (
+          <DatasetExplorerPage
+            summary={summary}
+            loading={summaryLoading}
+            onSelectStudent={setSelectedStudentId}
+          />
+        );
       case 'visualizations':
         return (
           <VisualizationsPage
@@ -309,6 +317,7 @@ export default function App() {
         onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
         user={user}
         theme={theme}
+        onLogout={handleLogout}
       />
 
       <div

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Home,
@@ -16,11 +16,17 @@ import {
   Lightbulb,
   Scale,
   FileText,
+  TableProperties,
+  ChevronDown,
+  ChevronRight,
+  UserRound,
+  Settings,
+  LogOut,
   X,
   PanelLeftClose,
   PanelLeftOpen,
 } from 'lucide-react';
-import { NAV_ITEMS, PROJECT_INFO } from '../lib/constants.js';
+import { PROJECT_INFO } from '../lib/constants.js';
 import BrandMark from './BrandMark.jsx';
 
 const ICON_MAP = {
@@ -39,31 +45,75 @@ const ICON_MAP = {
   Lightbulb,
   Scale,
   FileText,
+  TableProperties,
+  UserRound,
 };
 
-function SidebarContent({ activePage, onNavigate, onClose, collapsed, onToggleCollapse, user }) {
-  const sections = ['Core', 'Workflow', 'Intelligence', 'Conclusion'];
+function SidebarSection({ label, collapsed, children }) {
+  if (collapsed) return <div className="mb-1">{children}</div>;
+  return (
+    <section className="mb-2">
+      <p className="mb-1 px-2.5 text-[8.5px] font-bold uppercase tracking-[0.18em] text-[#A9B9A5]">{label}</p>
+      {children}
+    </section>
+  );
+}
+
+function SidebarItem({ item, activePage, collapsed, onNavigate, compact = false }) {
+  const Icon = ICON_MAP[item.icon] || Home;
+  const isActive = activePage === item.id
+    || (item.id === 'models' && activePage === 'evaluation');
+  return (
+    <button
+      type="button"
+      onClick={() => onNavigate(item.id)}
+      title={collapsed ? item.label : undefined}
+      className={`group relative flex w-full items-center rounded-lg text-left transition ${
+        collapsed ? 'justify-center px-2 py-2.5' : compact ? 'gap-2 px-2 py-1.5' : 'gap-2.5 px-2.5 py-2'
+      } ${isActive
+        ? 'bg-[#F5F3EC] text-[#173F35] shadow-sm'
+        : 'text-[#C9D4CB] hover:bg-white/[0.07] hover:text-white'}`}
+    >
+      {isActive && !collapsed && <span className="absolute bottom-1.5 left-0 top-1.5 w-0.5 bg-[#C66A4A]" />}
+      <Icon className={`shrink-0 ${compact ? 'h-3.5 w-3.5' : 'h-4 w-4'} ${isActive ? 'text-[#173F35]' : 'text-[#A9B9A5] group-hover:text-white'}`} />
+      {!collapsed && <span className={`min-w-0 flex-1 truncate ${compact ? 'text-[10.5px]' : 'text-[12px]'} ${isActive ? 'font-extrabold' : 'font-semibold'}`}>{item.label}</span>}
+    </button>
+  );
+}
+
+function SidebarContent({ activePage, onNavigate, onClose, collapsed, onToggleCollapse, user, onLogout }) {
+  const workflowIds = ['cleaning', 'transformation', 'eda', 'visualizations', 'final-dataset'];
+  const insightsIds = ['insights', 'ethics', 'about'];
+  const [workflowOpen, setWorkflowOpen] = useState(() => workflowIds.includes(activePage));
+  const [insightsOpen, setInsightsOpen] = useState(() => insightsIds.includes(activePage));
+  const [profileOpen, setProfileOpen] = useState(false);
+
+  useEffect(() => {
+    if (workflowIds.includes(activePage)) setWorkflowOpen(true);
+    if (insightsIds.includes(activePage)) setInsightsOpen(true);
+  }, [activePage]);
+
+  const navigate = (pageId) => {
+    onNavigate(pageId);
+    onClose?.();
+  };
 
   return (
-    <div className="srr-sidebar flex h-full flex-col border-r border-white/[0.06] bg-[#071022] text-slate-200">
-      {/* Brand header */}
-      <div className={`flex items-center border-b border-white/[0.08] py-4 ${collapsed ? 'justify-center px-2' : 'justify-between px-4'}`}>
+    <div className="srr-sidebar flex h-full flex-col border-r border-white/[0.08] bg-[#173F35] text-[#F5F3EC]">
+      <div className={`flex items-center border-b border-white/[0.10] ${collapsed ? 'justify-center px-2 py-4' : 'justify-between px-4 py-4'}`}>
         <button
-          onClick={() => {
-            onNavigate('overview');
-            onClose?.();
-          }}
+          onClick={() => navigate('overview')}
           className="flex items-center gap-3 text-left"
           title={PROJECT_INFO.title}
         >
-          <BrandMark size={40} className="srr-sidebar-brand-mark" />
+          <BrandMark size={collapsed ? 38 : 42} className="srr-sidebar-brand-mark" />
           {!collapsed && (
-            <div className="min-w-0">
-              <div className="truncate font-display text-[15px] font-extrabold tracking-tight text-white">
-                Risk Radar
+            <div className="min-w-0 leading-tight">
+              <div className="font-display text-[13.5px] font-extrabold tracking-[-0.02em] text-white">
+                Student Risk Radar
               </div>
-              <div className="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-royal-700 dark:text-blue-300/80">
-                Early Warning AI
+              <div className="mt-1 text-[8.5px] font-bold uppercase tracking-[0.16em] text-[#C9D4CB]">
+                Academic Intelligence Platform
               </div>
             </div>
           )}
@@ -72,18 +122,28 @@ function SidebarContent({ activePage, onNavigate, onClose, collapsed, onToggleCo
         {!collapsed && onToggleCollapse && (
           <button
             onClick={onToggleCollapse}
-            className="hidden rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-navy-900 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white lg:flex"
+            className="hidden rounded-lg border border-white/10 p-2 text-[#C9D4CB] transition hover:bg-white/10 hover:text-white lg:flex"
             aria-label="Collapse sidebar"
             title="Collapse sidebar"
           >
             <PanelLeftClose className="h-4 w-4" />
           </button>
         )}
+        {collapsed && onToggleCollapse && (
+          <button
+            onClick={onToggleCollapse}
+            className="absolute left-[58px] top-[68px] hidden rounded-lg border border-white/10 bg-[#173F35] p-1.5 text-[#C9D4CB] shadow-lg hover:text-white lg:flex"
+            aria-label="Expand sidebar"
+            title="Expand sidebar"
+          >
+            <PanelLeftOpen className="h-3.5 w-3.5" />
+          </button>
+        )}
 
         {onClose && (
           <button
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-navy-900 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white lg:hidden"
+            className="rounded-lg p-1.5 text-[#C9D4CB] transition hover:bg-white/10 hover:text-white lg:hidden"
             aria-label="Close sidebar"
           >
             <X className="h-5 w-5" />
@@ -91,129 +151,135 @@ function SidebarContent({ activePage, onNavigate, onClose, collapsed, onToggleCo
         )}
       </div>
 
-      {/* Expand button when collapsed */}
-      {collapsed && onToggleCollapse && (
-        <div className="hidden justify-center border-b border-white/[0.06] py-2 lg:flex">
-          <button
-            onClick={onToggleCollapse}
-            className="rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-navy-900 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white"
-            aria-label="Expand sidebar"
-            title="Expand sidebar"
-          >
-            <PanelLeftOpen className="h-4 w-4" />
-          </button>
-        </div>
-      )}
+      <nav className="dark-scroll flex-1 overflow-y-auto px-3 py-3">
+        <SidebarSection label="01 · Overview" collapsed={collapsed}>
+          <SidebarItem
+            item={{ id: 'overview', label: 'Overview', icon: 'Home' }}
+            activePage={activePage}
+            collapsed={collapsed}
+            onNavigate={navigate}
+          />
+        </SidebarSection>
 
-      {/* Navigation */}
-      <nav className="dark-scroll flex-1 overflow-y-auto px-2.5 py-3 space-y-4">
-        {sections.map((section) => {
-          const items = NAV_ITEMS.filter((n) => n.section === section);
-          return (
-            <div key={section}>
-              {!collapsed && (
-                <p className="mb-1.5 px-2.5 text-[9.5px] font-bold uppercase tracking-[0.18em] text-slate-400/70">
-                  {section}
-                </p>
+        <SidebarSection label="02 · Project" collapsed={collapsed}>
+          <SidebarItem item={{ id: 'introduction', label: 'Project Introduction', icon: 'BookOpen' }} activePage={activePage} collapsed={collapsed} onNavigate={navigate} />
+          <SidebarItem item={{ id: 'explorer', label: 'Dataset Explorer', icon: 'Database' }} activePage={activePage} collapsed={collapsed} onNavigate={navigate} />
+        </SidebarSection>
+
+        <SidebarSection label="03 · Data Workflow" collapsed={collapsed}>
+          {collapsed ? (
+            <SidebarItem item={{ id: 'cleaning', label: 'Data Workflow', icon: 'GitBranch' }} activePage={activePage} collapsed={collapsed} onNavigate={() => navigate('cleaning')} />
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => setWorkflowOpen((open) => !open)}
+                aria-expanded={workflowOpen}
+                className={`group relative flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[12px] font-bold transition ${workflowIds.includes(activePage) ? 'text-white' : 'text-[#C9D4CB] hover:bg-white/[0.06] hover:text-white'}`}
+              >
+                {workflowIds.includes(activePage) && <span className="absolute bottom-1.5 left-0 top-1.5 w-0.5 bg-[#DCE7DD]" />}
+                <GitBranch className="h-4 w-4 shrink-0" />
+                <span className="flex-1">Data Workflow</span>
+                {workflowOpen ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
+              </button>
+              {workflowOpen && (
+                <div className="mb-1 ml-3 border-l border-white/[0.10] pl-2">
+                  {[
+                    ['cleaning', 'Data Cleaning', 'ShieldCheck'],
+                    ['transformation', 'Data Transformation', 'Sliders'],
+                    ['eda', 'Exploratory Data Analysis', 'SearchCheck'],
+                    ['visualizations', 'Data Visualizations', 'BarChart3'],
+                    ['final-dataset', 'Final Dataset', 'TableProperties'],
+                  ].map(([id, label, icon]) => (
+                    <SidebarItem
+                      key={id}
+                      item={{ id, label, icon }}
+                      activePage={activePage}
+                      collapsed={false}
+                      onNavigate={navigate}
+                      compact
+                    />
+                  ))}
+                </div>
               )}
-              <ul className="space-y-0.5">
-                {items.map((item) => {
-                  const Icon = ICON_MAP[item.icon] || Home;
-                  const isActive = activePage === item.id;
-                  return (
-                    <li key={item.id}>
-                      <button
-                        onClick={() => {
-                          onNavigate(item.id);
-                          onClose?.();
-                        }}
-                        title={collapsed ? item.label : undefined}
-                        className={`group relative flex w-full items-center ${
-                          collapsed ? 'justify-center px-2 py-2.5' : 'gap-2.5 px-2.5 py-2'
-                        } rounded-xl text-left text-[12.5px] font-medium transition-all duration-150 ${
-                          isActive
-                            ? 'srr-sidebar-active bg-gradient-to-r from-royal-600/90 to-indigo-600/80 text-white shadow-md shadow-royal-900/40'
-                            : item.highlight
-                            ? 'bg-slate-50 text-blue-700 hover:bg-slate-100 dark:bg-white/[0.04] dark:text-blue-100 dark:hover:bg-white/10 dark:hover:text-white'
-                            : 'text-slate-700 hover:bg-slate-100 hover:text-navy-900 dark:text-slate-300/85 dark:hover:bg-white/[0.07] dark:hover:text-white'
-                        }`}
-                      >
-                        {isActive && (
-                          <motion.span
-                            layoutId="activeNavIndicator"
-                            className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-white"
-                            transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-                          />
-                        )}
-                        <Icon
-                          className={`h-4 w-4 shrink-0 transition-transform duration-150 ${
-                            isActive
-                              ? 'text-white'
-                              : 'text-blue-600 group-hover:scale-110 group-hover:text-blue-800 dark:text-blue-300/75 dark:group-hover:text-white'
-                          }`}
-                        />
-                        {!collapsed && (
-                          <>
-                            <span className="flex-1 truncate">{item.label}</span>
-                            {item.stepBadge && (
-                              <span
-                                className={`shrink-0 rounded px-1.5 py-0.5 text-[9.5px] font-bold tracking-wide ${
-                                  isActive
-                                    ? 'bg-white/20 text-white'
-                                    : item.id === 'dashboard'
-                                    ? 'bg-blue-100 text-blue-800 dark:bg-royal-500/25 dark:text-blue-200'
-                                    : item.id === 'predict'
-                                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300'
-                                    : item.id === 'ethics'
-                                    ? 'bg-violet-100 text-violet-800 dark:bg-violet-500/25 dark:text-violet-200'
-                                    : 'bg-slate-100 text-slate-700 dark:bg-white/[0.07] dark:text-slate-300'
-                                }`}
-                              >
-                                {item.stepBadge}
-                              </span>
-                            )}
-                          </>
-                        )}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          );
-        })}
-      </nav>
+            </>
+          )}
+        </SidebarSection>
 
-      {/* User Footer */}
-      <div className="border-t border-white/[0.08] p-3">
-        <div
-          className={`flex items-center rounded-xl bg-slate-100 ring-1 ring-inset ring-slate-200 dark:bg-white/[0.04] dark:ring-white/[0.08] ${
-            collapsed ? 'justify-center p-2' : 'gap-2.5 p-2.5'
-          }`}
+        <SidebarSection label="04 · Intelligence" collapsed={collapsed}>
+          <SidebarItem item={{ id: 'dashboard', label: 'Student Risk Dashboard', icon: 'LayoutDashboard' }} activePage={activePage} collapsed={collapsed} onNavigate={navigate} />
+          <SidebarItem item={{ id: 'predict', label: 'Live Risk Prediction', icon: 'Radar' }} activePage={activePage} collapsed={collapsed} onNavigate={navigate} />
+          <SidebarItem item={{ id: 'models', label: 'Model & Evaluation', icon: 'BrainCircuit' }} activePage={activePage} collapsed={collapsed} onNavigate={navigate} />
+        </SidebarSection>
+
+        <SidebarSection label="05 · Insights" collapsed={collapsed}>
+          {collapsed ? (
+            <SidebarItem item={{ id: 'insights', label: 'Insights & Reports', icon: 'Lightbulb' }} activePage={activePage} collapsed={collapsed} onNavigate={() => navigate('insights')} />
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => setInsightsOpen((open) => !open)}
+                aria-expanded={insightsOpen}
+                className={`group relative flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[12px] font-bold transition ${insightsIds.includes(activePage) ? 'text-white' : 'text-[#C9D4CB] hover:bg-white/[0.06] hover:text-white'}`}
+              >
+                {insightsIds.includes(activePage) && <span className="absolute bottom-1.5 left-0 top-1.5 w-0.5 bg-[#DCE7DD]" />}
+                <Lightbulb className="h-4 w-4 shrink-0" />
+                <span className="flex-1">Insights & Reports</span>
+                {insightsOpen ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
+              </button>
+              {insightsOpen && (
+                <div className="mb-1 ml-3 border-l border-white/[0.10] pl-2">
+                  {[
+                    ['insights', 'Insights & Findings', 'Lightbulb'],
+                    ['ethics', 'Responsible AI', 'Scale'],
+                    ['about', 'Report & Conclusion', 'FileText'],
+                  ].map(([id, label, icon]) => (
+                    <SidebarItem key={id} item={{ id, label, icon }} activePage={activePage} collapsed={false} onNavigate={navigate} compact />
+                  ))}
+                </div>
+              )}
+            </>
+          )}
+        </SidebarSection>
+      </nav>
+      <div className="relative border-t border-white/[0.10] p-3">
+        <button
+          type="button"
+          onClick={() => setProfileOpen((open) => !open)}
+          aria-expanded={profileOpen}
+          className={`flex w-full items-center rounded-lg border border-white/[0.10] bg-white/[0.055] transition hover:bg-white/[0.09] ${collapsed ? 'justify-center p-2' : 'gap-2.5 p-2.5'}`}
         >
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-royal-500 text-xs font-extrabold text-white">
-            {(user?.name || 'DV')
-              .split(' ')
-              .map((w) => w[0])
-              .slice(0, 2)
-              .join('')
-              .toUpperCase()}
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F5F3EC] text-[11px] font-extrabold text-[#173F35]">
+            {(user?.name || 'User').split(' ').map((word) => word[0]).slice(0, 2).join('').toUpperCase()}
           </div>
           {!collapsed && (
-            <div className="min-w-0">
-              <p className="truncate text-[11px] font-bold text-navy-900 dark:text-white">
-                {user?.name || PROJECT_INFO.studentName}
-              </p>
-              <p className="truncate font-mono text-[9.5px] text-slate-600 dark:text-blue-200/75">
-                {user?.regNumber || PROJECT_INFO.regNumber}
-              </p>
+            <div className="min-w-0 flex-1 text-left">
+              <p className="truncate text-[11px] font-extrabold text-white">{user?.name || 'User'}</p>
+              <p className="mt-0.5 truncate text-[9.5px] text-[#C9D4CB]">{user?.regNumber || 'No registration number'}</p>
             </div>
           )}
-        </div>
+          {!collapsed && (profileOpen ? <ChevronDown className="h-3.5 w-3.5 text-[#C9D4CB]" /> : <ChevronRight className="h-3.5 w-3.5 text-[#C9D4CB]" />)}
+        </button>
+
+        {profileOpen && (
+          <div className={`absolute bottom-[72px] z-20 border border-white/[0.12] bg-[#10231D] p-1.5 shadow-2xl ${collapsed ? 'left-[66px] w-52' : 'left-3 right-3'}`}>
+            <button type="button" onClick={() => { setProfileOpen(false); navigate('account'); }} className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-[11px] font-semibold text-[#E9EEE9] hover:bg-white/[0.08]">
+              <UserRound className="h-3.5 w-3.5" /> My Account
+            </button>
+            <button type="button" onClick={() => { setProfileOpen(false); navigate('account'); }} className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-[11px] font-semibold text-[#E9EEE9] hover:bg-white/[0.08]">
+              <Settings className="h-3.5 w-3.5" /> Profile Settings
+            </button>
+            <button type="button" onClick={() => { setProfileOpen(false); onLogout?.(); }} className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-[11px] font-bold text-[#F1C8BA] hover:bg-[#C66A4A]/15">
+              <LogOut className="h-3.5 w-3.5" /> Logout
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
 }
+
 
 export default function Sidebar({
   activePage,
@@ -223,6 +289,7 @@ export default function Sidebar({
   collapsed,
   onToggleCollapse,
   user,
+  onLogout,
 }) {
   return (
     <>
@@ -237,6 +304,7 @@ export default function Sidebar({
           collapsed={collapsed}
           onToggleCollapse={onToggleCollapse}
           user={user}
+          onLogout={onLogout}
         />
       </aside>
 
@@ -263,6 +331,7 @@ export default function Sidebar({
                 onClose={onCloseMobile}
                 collapsed={false}
                 user={user}
+                onLogout={onLogout}
               />
             </motion.aside>
           </>

@@ -72,23 +72,24 @@ export const FACULTY_WORKFLOW = [
 ];
 
 /**
- * Exact 15 Sidebar navigation items requested in Part 5.
+ * Final grouped application navigation. Workflow step numbers are intentionally omitted.
  */
 export const NAV_ITEMS = [
-  { id: 'overview', label: 'Overview', icon: 'Home', section: 'Core' },
-  { id: 'introduction', label: 'Project Introduction', icon: 'BookOpen', stepBadge: '1–2', section: 'Workflow' },
-  { id: 'explorer', label: 'Dataset Explorer', icon: 'Database', stepBadge: '3 & 9', section: 'Workflow' },
-  { id: 'cleaning', label: 'Data Cleaning', icon: 'ShieldCheck', stepBadge: '4', section: 'Workflow' },
-  { id: 'transformation', label: 'Data Transformation', icon: 'Sliders', stepBadge: '5', section: 'Workflow' },
-  { id: 'eda', label: 'Exploratory Data Analysis', icon: 'SearchCheck', stepBadge: '6', section: 'Workflow' },
-  { id: 'visualizations', label: 'Data Visualizations', icon: 'BarChart3', stepBadge: '8', section: 'Workflow' },
-  { id: 'models', label: 'Machine Learning Models', icon: 'BrainCircuit', stepBadge: 'ML', section: 'Intelligence' },
-  { id: 'evaluation', label: 'Model Evaluation', icon: 'Gauge', stepBadge: 'Eval', section: 'Intelligence' },
-  { id: 'dashboard', label: 'Student Risk Dashboard', icon: 'LayoutDashboard', stepBadge: '10', section: 'Intelligence', highlight: true },
-  { id: 'predict', label: 'Live Risk Prediction', icon: 'Radar', stepBadge: 'Live', section: 'Intelligence' },
-  { id: 'insights', label: 'Insights & Findings', icon: 'Lightbulb', stepBadge: '11', section: 'Conclusion' },
-  { id: 'ethics', label: 'Ethics & Responsible AI', icon: 'Scale', stepBadge: 'FDS', section: 'Conclusion' },
-  { id: 'about', label: 'Report & Conclusion', icon: 'FileText', stepBadge: '12', section: 'Conclusion' },
+  { id: 'overview', label: 'Overview', icon: 'Home', section: 'Overview' },
+  { id: 'introduction', label: 'Project Introduction', icon: 'BookOpen', section: 'Project' },
+  { id: 'explorer', label: 'Dataset Explorer', icon: 'Database', section: 'Project' },
+  { id: 'cleaning', label: 'Data Cleaning', icon: 'ShieldCheck', section: 'Data Workflow' },
+  { id: 'transformation', label: 'Data Transformation', icon: 'Sliders', section: 'Data Workflow' },
+  { id: 'eda', label: 'Exploratory Data Analysis', icon: 'SearchCheck', section: 'Data Workflow' },
+  { id: 'visualizations', label: 'Data Visualizations', icon: 'BarChart3', section: 'Data Workflow' },
+  { id: 'final-dataset', label: 'Final Dataset', icon: 'TableProperties', section: 'Data Workflow' },
+  { id: 'dashboard', label: 'Student Risk Dashboard', icon: 'LayoutDashboard', section: 'Intelligence' },
+  { id: 'predict', label: 'Live Risk Prediction', icon: 'Radar', section: 'Intelligence' },
+  { id: 'models', label: 'Model & Evaluation', icon: 'BrainCircuit', section: 'Intelligence' },
+  { id: 'insights', label: 'Insights & Reports', icon: 'Lightbulb', section: 'Insights' },
+  { id: 'ethics', label: 'Responsible AI', icon: 'Scale', section: 'Insights' },
+  { id: 'about', label: 'Report & Conclusion', icon: 'FileText', section: 'Insights' },
+  { id: 'account', label: 'My Account', icon: 'UserRound', section: 'Profile' },
 ];
 
 export const DEFAULT_FILTERS = {

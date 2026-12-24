@@ -30,7 +30,11 @@ export default function Topbar({
 }) {
   const currentNav = activePage === 'account'
     ? { label: 'My Account', section: 'Profile' }
-    : NAV_ITEMS.find((n) => n.id === activePage) || NAV_ITEMS[0];
+    : activePage === 'evaluation'
+      ? { label: 'Model & Evaluation', section: 'Intelligence' }
+      : activePage === 'final-dataset'
+        ? { label: 'Final Dataset', section: 'Data Workflow' }
+        : NAV_ITEMS.find((n) => n.id === activePage) || NAV_ITEMS[0];
 
   const [searchTerm, setSearchTerm] = useState('');
   const [notifOpen, setNotifOpen] = useState(false);
