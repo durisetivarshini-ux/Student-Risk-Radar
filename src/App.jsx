@@ -339,8 +339,8 @@ export default function App() {
         </main>
 
         <footer className="border-t border-slate-200/70 bg-white/60 px-6 py-4 text-center text-[11px] text-slate-500 dark:border-white/[0.07] dark:bg-[#071022]/60 dark:text-slate-400">
-          <strong className="text-navy-900 dark:text-white">{PROJECT_INFO.title}</strong> · {PROJECT_INFO.subject} Project by{' '}
-          <strong className="text-navy-900 dark:text-white">{PROJECT_INFO.studentName}</strong> ({PROJECT_INFO.regNumber} · {PROJECT_INFO.className}) · Real UCI/Kaggle Data (395 × 24)
+          <strong className="text-navy-900 dark:text-white">{PROJECT_INFO.title}</strong>
+          {' '}· {PROJECT_INFO.subject} · Real UCI/Kaggle Data (395 × 24)
         </footer>
       </div>
 
