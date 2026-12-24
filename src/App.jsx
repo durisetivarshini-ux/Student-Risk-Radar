@@ -19,7 +19,6 @@ import StudentProfileModal from './components/StudentProfileModal.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import OverviewPage from './pages/OverviewPage.jsx';
 import IntroductionPage from './pages/IntroductionPage.jsx';
-import WorkflowPage from './pages/WorkflowPage.jsx';
 import DatasetExplorerPage from './pages/DatasetExplorerPage.jsx';
 import DataCleaningPage from './pages/DataCleaningPage.jsx';
 import TransformationPage from './pages/TransformationPage.jsx';
@@ -218,8 +217,6 @@ export default function App() {
         );
       case 'introduction':
         return <IntroductionPage summary={summary} loading={summaryLoading} />;
-      case 'workflow':
-        return <WorkflowPage onNavigate={handleNavigate} />;
       case 'explorer':
         return (
           <DatasetExplorerPage

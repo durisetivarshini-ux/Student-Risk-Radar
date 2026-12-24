@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import {
   ArrowRight,
   LayoutDashboard,
-  GitBranch,
   Database,
   SearchCheck,
   BrainCircuit,
@@ -15,7 +14,7 @@ import {
   ShieldAlert,
   TrendingUp,
 } from 'lucide-react';
-import { FACULTY_WORKFLOW, PROJECT_INFO } from '../lib/constants.js';
+import { PROJECT_INFO } from '../lib/constants.js';
 import { KpiCard, Card } from '../components/UI.jsx';
 
 export default function OverviewPage({ dashboard, models, onNavigate }) {
@@ -98,13 +97,6 @@ export default function OverviewPage({ dashboard, models, onNavigate }) {
                 <LayoutDashboard className="h-4 w-4" />
                 Explore Dashboard
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </button>
-              <button
-                onClick={() => onNavigate('workflow')}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-800 backdrop-blur-sm transition hover:bg-slate-50 dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
-              >
-                <GitBranch className="h-4 w-4 text-royal-600 dark:text-blue-300" />
-                View Project Workflow
               </button>
               <button
                 onClick={() => onNavigate('predict')}
@@ -218,34 +210,6 @@ export default function OverviewPage({ dashboard, models, onNavigate }) {
         </section>
       )}
 
-      {/* Compact Official Workflow Strip */}
-      <Card
-        title="Official Faculty Workflow (Steps 1–6, 8–12)"
-        subtitle="Click any stage to explore it interactively. Original PDF numbering skips Step 7."
-        action={
-          <button
-            onClick={() => onNavigate('workflow')}
-            className="inline-flex items-center gap-1 rounded-lg bg-royal-50 px-3 py-1.5 text-xs font-bold text-royal-700 transition hover:bg-royal-100"
-          >
-            Full Timeline <ArrowRight className="h-3.5 w-3.5" />
-          </button>
-        }
-      >
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
-          {FACULTY_WORKFLOW.map((item) => (
-            <button
-              key={item.step}
-              onClick={() => onNavigate(item.page)}
-              className="group rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 text-left transition hover:border-royal-300 hover:bg-blue-50/60"
-            >
-              <span className="inline-block rounded bg-navy-900 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white transition group-hover:bg-royal-600">
-                Step {item.step}
-              </span>
-              <p className="mt-2 text-xs font-bold leading-snug text-navy-900">{item.title}</p>
-            </button>
-          ))}
-        </div>
-      </Card>
     </div>
   );
 }

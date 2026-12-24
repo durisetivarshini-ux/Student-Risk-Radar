@@ -77,7 +77,6 @@ export const FACULTY_WORKFLOW = [
 export const NAV_ITEMS = [
   { id: 'overview', label: 'Overview', icon: 'Home', section: 'Core' },
   { id: 'introduction', label: 'Project Introduction', icon: 'BookOpen', stepBadge: '1–2', section: 'Workflow' },
-  { id: 'workflow', label: 'Project Workflow', icon: 'GitBranch', stepBadge: 'All', section: 'Workflow' },
   { id: 'explorer', label: 'Dataset Explorer', icon: 'Database', stepBadge: '3 & 9', section: 'Workflow' },
   { id: 'cleaning', label: 'Data Cleaning', icon: 'ShieldCheck', stepBadge: '4', section: 'Workflow' },
   { id: 'transformation', label: 'Data Transformation', icon: 'Sliders', stepBadge: '5', section: 'Workflow' },
