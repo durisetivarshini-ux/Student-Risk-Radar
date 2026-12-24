@@ -23,6 +23,7 @@ import {
   requireAuth,
   setAuthCookie,
   clearAuthCookie,
+  findUserById,
 } from './auth.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -69,6 +70,24 @@ app.post('/api/auth/login', (req, res) => {
   }
   const token = signToken(user, Boolean(remember));
   setAuthCookie(res, token, Boolean(remember));
+  return res.json({
+    message: `Welcome back, ${user.name}!`,
+    token,
+    user: sanitizeUser(user),
+  });
+});
+
+app.post('/api/auth/demo/:demoKey', (req, res) => {
+  const demoIds = {
+    student: 'usr_demo_01',
+    faculty: 'usr_faculty_01',
+  };
+  const user = findUserById(demoIds[req.params.demoKey]);
+  if (!user || !user.isDemo) {
+    return res.status(404).json({ error: 'The requested demo account is unavailable.' });
+  }
+  const token = signToken(user, true);
+  setAuthCookie(res, token, true);
   return res.json({
     message: `Welcome back, ${user.name}!`,
     token,

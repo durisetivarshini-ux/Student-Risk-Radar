@@ -3,33 +3,18 @@ import React from 'react';
 export default function BrandMark({ size = 40, className = '' }) {
   return (
     <span
-      className={`brand-mark relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[30%] bg-gradient-to-br from-blue-500 via-indigo-600 to-violet-600 shadow-lg shadow-blue-950/20 ring-1 ring-white/25 ${className}`}
+      className={`brand-mark relative inline-flex shrink-0 items-center justify-center rounded-full border border-[#173F35]/15 bg-[#173F35] ${className}`}
       style={{ width: size, height: size }}
-      aria-hidden="true"
+      aria-label="Student Risk Radar"
     >
-      <svg viewBox="0 0 48 48" className="h-[72%] w-[72%]" fill="none">
-        <path
-          d="M13 20.5a11 11 0 0 1 22 0M17 18a7 7 0 0 1 14 0"
-          stroke="white"
-          strokeOpacity=".62"
-          strokeWidth="1.7"
-          strokeLinecap="round"
-        />
-        <circle cx="24" cy="18.5" r="4.2" fill="white" />
-        <path
-          d="M15.5 33.5c.9-5 4.1-8.1 8.5-8.1s7.6 3.1 8.5 8.1"
-          stroke="white"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M10.5 38h27M12.5 37.8v-3m5.8 3v-5m5.7 5v-2.4m5.7 2.4v-5m5.8 5v-3"
-          stroke="white"
-          strokeOpacity=".8"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-        />
-        <circle cx="37.5" cy="10.5" r="3.2" fill="#34D399" stroke="#172554" strokeWidth="1.2" />
+      <svg viewBox="0 0 48 48" className="h-[74%] w-[74%]" fill="none">
+        <circle cx="24" cy="24" r="15" stroke="#F5F3EC" strokeWidth="1.5" strokeDasharray="2 3" />
+        <circle cx="24" cy="24" r="8.5" stroke="#A9B9A5" strokeWidth="1.5" />
+        <path d="M24 15.5V24l7.2 4.8" stroke="#F5F3EC" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="24" cy="24" r="2.4" fill="#D6A94F" />
+        <circle cx="24" cy="13" r="2.8" fill="#F5F3EC" />
+        <path d="M24 31.5c-4.8 0-8.3 2.1-9.8 5.8h19.6c-1.5-3.7-5-5.8-9.8-5.8Z" fill="#DCE7DD" opacity=".92" />
+        <circle cx="24" cy="30" r="3.6" fill="#F5F3EC" />
       </svg>
     </span>
   );

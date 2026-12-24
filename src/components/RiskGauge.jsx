@@ -1,117 +1,53 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { LEVEL_META } from '../lib/constants.js';
 
-/**
- * Animated radial semicircle risk gauge for the Live Risk Radar module.
- * Thresholds: LOW < 30%, MEDIUM 30% to < 60%, HIGH >= 60%.
- */
 export default function RiskGauge({ percent = 0, level = 'LOW' }) {
   const clamped = Math.max(0, Math.min(100, Number(percent) || 0));
-  const meta = LEVEL_META[level] || LEVEL_META.LOW;
-
-  const r = 92;
-  const cx = 130;
-  const cy = 122;
-  const circumference = Math.PI * r; // semicircle arc length
-  const dashOffset = circumference * (1 - clamped / 100);
-
-  // Needle angle: -90 deg (left, 0%) to +90 deg (right, 100%)
-  const angleDeg = -90 + (clamped / 100) * 180;
+  const zone = level === 'HIGH'
+    ? { label: 'HIGH', color: '#C66A4A', surface: 'bg-[#F0DED6] text-[#7E3F2C] border-[#D6A18F] dark:bg-[#4A3028] dark:text-[#F1C8BA] dark:border-[#805443]' }
+    : level === 'MEDIUM'
+      ? { label: 'MEDIUM', color: '#D6A94F', surface: 'bg-[#EFE5C9] text-[#72591F] border-[#DCC47F] dark:bg-[#4A4027] dark:text-[#E9D39A] dark:border-[#76683F]' }
+      : { label: 'LOW', color: '#3F6F5C', surface: 'bg-[#DCE7DD] text-[#173F35] border-[#A9B9A5] dark:bg-[#29483D] dark:text-[#DCE7DD] dark:border-[#577C70]' };
 
   return (
-    <div className="flex flex-col items-center">
-      <svg viewBox="0 0 260 155" className="w-full max-w-[290px] overflow-visible">
-        <defs>
-          <linearGradient id="gaugeTrackGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#10B981" stopOpacity="0.28" />
-            <stop offset="30%" stopColor="#10B981" stopOpacity="0.32" />
-            <stop offset="30%" stopColor="#F59E0B" stopOpacity="0.32" />
-            <stop offset="60%" stopColor="#F59E0B" stopOpacity="0.32" />
-            <stop offset="60%" stopColor="#EF4444" stopOpacity="0.32" />
-            <stop offset="100%" stopColor="#EF4444" stopOpacity="0.36" />
-          </linearGradient>
-        </defs>
+    <div className="risk-spectrum w-full px-1 py-2">
+      <div className="mb-5 flex items-end justify-between gap-4">
+        <div>
+          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Estimated probability</p>
+          <div className="mt-1 font-display text-5xl font-extrabold tracking-[-0.06em] text-[#252C2A] tabular-nums dark:text-[#F5F3EC] sm:text-6xl">
+            {clamped.toFixed(1)}<span className="ml-1 text-2xl">%</span>
+          </div>
+        </div>
+        <span className={`mb-1 inline-flex items-center gap-2 border px-3 py-1.5 text-[10px] font-bold tracking-[0.16em] ${zone.surface}`}>
+          <span className="h-2 w-2 rounded-full" style={{ backgroundColor: zone.color }} />
+          {zone.label} RISK
+        </span>
+      </div>
 
-        {/* Background zone track */}
-        <path
-          d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}
-          fill="none"
-          stroke="url(#gaugeTrackGrad)"
-          strokeWidth="22"
-          strokeLinecap="butt"
-        />
-
-        {/* Active progress arc */}
-        <motion.path
-          d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}
-          fill="none"
-          stroke={meta.color}
-          strokeWidth="22"
-          strokeLinecap="round"
-          strokeDasharray={circumference}
-          initial={{ strokeDashoffset: circumference }}
-          animate={{ strokeDashoffset: dashOffset }}
+      <div className="relative h-14">
+        <div className="absolute left-0 right-0 top-4 grid h-3 grid-cols-[30%_30%_40%] overflow-hidden border border-black/10 dark:border-white/10">
+          <div className="bg-[#A9B9A5]" />
+          <div className="bg-[#D6A94F]" />
+          <div className="bg-[#C66A4A]" />
+        </div>
+        <motion.div
+          className="absolute top-0 z-10 h-12 w-[2px] bg-[#252C2A] dark:bg-[#F5F3EC]"
+          initial={{ left: '0%' }}
+          animate={{ left: `${clamped}%` }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        />
-
-        {/* Threshold tick markers (30% and 60%) */}
-        {[30, 60].map((tick) => {
-          const rad = Math.PI - (tick / 100) * Math.PI;
-          const x1 = cx + (r - 13) * Math.cos(rad);
-          const y1 = cy - (r - 13) * Math.sin(rad);
-          const x2 = cx + (r + 13) * Math.cos(rad);
-          const y2 = cy - (r + 13) * Math.sin(rad);
-          const lx = cx + (r + 24) * Math.cos(rad);
-          const ly = cy - (r + 24) * Math.sin(rad);
-          return (
-            <g key={tick}>
-              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#ffffff" strokeWidth="2.5" />
-              <text x={lx} y={ly + 3} textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--chart-axis)">
-                {tick}%
-              </text>
-            </g>
-          );
-        })}
-
-        {/* 0 and 100 labels */}
-        <text x={cx - r} y={cy + 18} textAnchor="middle" fontSize="10" fontWeight="600" fill="var(--chart-axis)">
-          0%
-        </text>
-        <text x={cx + r} y={cy + 18} textAnchor="middle" fontSize="10" fontWeight="600" fill="var(--chart-axis)">
-          100%
-        </text>
-
-        {/* Animated needle */}
-        <motion.g
-          style={{ transformOrigin: `${cx}px ${cy}px` }}
-          initial={{ rotate: -90 }}
-          animate={{ rotate: angleDeg }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          style={{ marginLeft: '-1px' }}
         >
-          <polygon
-            points={`${cx - 4},${cy} ${cx + 4},${cy} ${cx},${cy - (r - 22)}`}
-            fill="var(--text-primary)"
-          />
-          <circle cx={cx} cy={cy} r="9" fill="var(--text-primary)" stroke="var(--surface)" strokeWidth="3" />
-        </motion.g>
-      </svg>
-
-      <div className="-mt-1 text-center">
-        <div className="font-display text-4xl font-extrabold tracking-tight text-navy-900 tabular-nums">
-          {clamped.toFixed(1)}%
-        </div>
-        <div className="mt-1.5 flex items-center justify-center gap-2">
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-1 text-xs font-extrabold tracking-wider ${meta.bg} ${meta.text} ${meta.border}`}
-          >
-            <span className={`h-2 w-2 rounded-full ${meta.dot}`} />
-            {meta.label} RISK
-          </span>
-        </div>
-        <p className="mt-2 text-[11px] text-slate-500">
-          LOW &lt; 30% · MEDIUM 30%–59.9% · HIGH ≥ 60%
-        </p>
+          <div className="absolute -top-1 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border border-white/70" style={{ backgroundColor: zone.color }} />
+        </motion.div>
+        <div className="absolute left-0 top-9 text-[9px] font-mono text-slate-500 dark:text-slate-400">0</div>
+        <div className="absolute left-[30%] top-9 -translate-x-1/2 text-[9px] font-mono text-slate-500 dark:text-slate-400">30</div>
+        <div className="absolute left-[60%] top-9 -translate-x-1/2 text-[9px] font-mono text-slate-500 dark:text-slate-400">60</div>
+        <div className="absolute right-0 top-9 text-[9px] font-mono text-slate-500 dark:text-slate-400">100</div>
+      </div>
+      <div className="mt-2 grid grid-cols-3 text-[9px] font-bold uppercase tracking-[0.14em]">
+        <span className="text-[#3F6F5C] dark:text-[#A9B9A5]">Low · &lt;30%</span>
+        <span className="text-center text-[#8A6A23] dark:text-[#E2C978]">Medium · 30–59.9</span>
+        <span className="text-right text-[#A44F35] dark:text-[#D1886D]">High · 60–100</span>
       </div>
     </div>
   );

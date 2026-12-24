@@ -85,7 +85,7 @@ export default function DashboardPage({
 
   return (
     <div className="space-y-6">
-      <section className="relative isolate overflow-hidden rounded-[28px] border border-indigo-200/60 bg-[#f7f8ff] p-6 shadow-[0_24px_70px_-38px_rgba(46,50,118,0.4)] dark:border-indigo-300/15 dark:bg-[#0b1428] md:p-8">
+      <section className="relative isolate overflow-hidden border-y-2 border-[#173F35] bg-[#ECEADE] p-6 shadow-none dark:border-[#A9B9A5] dark:bg-[#1C2E28] md:p-8">
         <div className="pointer-events-none absolute inset-0 opacity-[0.35] dark:opacity-[0.16]" style={{ backgroundImage: 'linear-gradient(rgba(99,102,241,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(99,102,241,.08) 1px, transparent 1px)', backgroundSize: '34px 34px', maskImage: 'linear-gradient(110deg, black, transparent 85%)' }} />
         <div className="pointer-events-none absolute -right-16 -top-28 h-80 w-96 rounded-full bg-indigo-300/30 blur-[100px] dark:bg-indigo-500/15" />
         <div className="pointer-events-none absolute -bottom-40 right-[32%] h-72 w-80 rounded-full bg-cyan-200/25 blur-[100px] dark:bg-cyan-400/10" />
@@ -97,7 +97,7 @@ export default function DashboardPage({
             </div>
             <h1 className="font-display text-3xl font-extrabold tracking-[-0.04em] text-slate-950 dark:text-white md:text-4xl">
               Student performance
-              <span className="mt-1 block bg-gradient-to-r from-indigo-700 via-blue-600 to-cyan-600 bg-clip-text text-transparent dark:from-indigo-300 dark:via-blue-300 dark:to-cyan-200">
+              <span className="mt-1 block text-[#C66A4A] dark:text-[#D1886D]">
                 in context, not in isolation.
               </span>
             </h1>
@@ -132,7 +132,7 @@ export default function DashboardPage({
             <button
               type="button"
               onClick={() => onNavigate?.('predict')}
-              className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-700 to-violet-600 px-4 py-3 text-[10px] font-extrabold text-white shadow-lg shadow-indigo-950/15 transition hover:-translate-y-0.5 hover:shadow-xl"
+              className="group inline-flex items-center gap-2 rounded-none border border-[#173F35] bg-[#173F35] px-4 py-3 text-[10px] font-extrabold text-white shadow-none transition hover:bg-[#295447]"
             >
               <Radar className="h-4 w-4" /> Run live prediction
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
@@ -440,7 +440,7 @@ export default function DashboardPage({
               </div>
             </div>
 
-            <div className="relative overflow-hidden rounded-2xl border border-indigo-200/80 bg-gradient-to-br from-indigo-50 via-white to-blue-50 p-5 shadow-card dark:border-indigo-300/15 dark:from-[#111d35] dark:via-[#121c31] dark:to-[#1b1c3b]">
+            <div className="relative overflow-hidden border-l-4 border-[#C66A4A] bg-[#F5F3EC] p-5 shadow-none dark:border-[#D1886D] dark:bg-[#22372F]">
               <div className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-indigo-500/10 blur-3xl" />
               <div className="relative">
                 <div className="flex items-start justify-between gap-3">
@@ -464,7 +464,7 @@ export default function DashboardPage({
                       </div>
                       <div className="h-2 overflow-hidden rounded-full bg-slate-200/80 dark:bg-white/10">
                         <div
-                          className={`h-full rounded-full transition-[width] duration-700 ${model.id === 'logistic_regression' ? 'bg-gradient-to-r from-indigo-600 to-cyan-500' : model.id === 'decision_tree' ? 'bg-violet-500/80' : 'bg-slate-400 dark:bg-slate-500'}`}
+                          className={`h-full transition-[width] duration-700 ${model.id === 'logistic_regression' ? 'bg-[#173F35]' : model.id === 'decision_tree' ? 'bg-[#D6A94F]' : 'bg-[#A9B9A5] dark:bg-[#577C70]'}`}
                           style={{ width: `${Math.max(0, Math.min(100, model.cvAccuracy * 100))}%` }}
                         />
                       </div>

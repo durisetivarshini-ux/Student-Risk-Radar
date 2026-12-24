@@ -117,75 +117,62 @@ function recommendationIdeas(form) {
   return ideas.slice(0, 3);
 }
 
-function ProbabilityOrbit({ result, loading }) {
+function ProbabilitySpectrum({ result, loading }) {
   const percent = Math.max(0, Math.min(100, Number(result?.riskPercent) || 0));
-  const risk = LEVEL_STYLE[result?.riskLevel] || LEVEL_STYLE.LOW;
-  const circumference = 2 * Math.PI * 78;
+  const level = result?.riskLevel || 'LOW';
+  const style = level === 'HIGH'
+    ? { color: '#C66A4A', label: 'Higher estimated risk', surface: 'border-[#D6A18F] bg-[#F0DED6] text-[#7E3F2C] dark:border-[#805443] dark:bg-[#4A3028] dark:text-[#F1C8BA]' }
+    : level === 'MEDIUM'
+      ? { color: '#D6A94F', label: 'Moderate estimated risk', surface: 'border-[#DCC47F] bg-[#EFE5C9] text-[#72591F] dark:border-[#76683F] dark:bg-[#4A4027] dark:text-[#E9D39A]' }
+      : { color: '#3F6F5C', label: 'Lower estimated risk', surface: 'border-[#A9B9A5] bg-[#DCE7DD] text-[#173F35] dark:border-[#577C70] dark:bg-[#29483D] dark:text-[#DCE7DD]' };
 
   return (
-    <div className="relative mx-auto flex h-[250px] w-[250px] items-center justify-center sm:h-[280px] sm:w-[280px]">
-      <div className={`pointer-events-none absolute inset-5 rounded-full bg-gradient-to-br ${risk.tint} to-transparent opacity-80 blur-2xl`} />
-      <svg viewBox="0 0 220 220" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
-        <circle cx="110" cy="110" r="91" fill="none" stroke="currentColor" strokeWidth="1" className="text-slate-200/80 dark:text-white/[0.08]" />
-        <circle cx="110" cy="110" r="78" fill="none" stroke="currentColor" strokeWidth="13" className="text-slate-200/80 dark:text-white/[0.09]" />
-        <motion.circle
-          cx="110"
-          cy="110"
-          r="78"
-          fill="none"
-          stroke={risk.color}
-          strokeWidth="13"
-          strokeLinecap="round"
-          strokeDasharray={circumference}
-          initial={{ strokeDashoffset: circumference }}
-          animate={{ strokeDashoffset: circumference * (1 - percent / 100) }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          style={{ filter: `drop-shadow(0 0 7px ${risk.color}55)` }}
-        />
-        {[30, 60].map((threshold) => {
-          const angle = (threshold / 100) * Math.PI * 2;
-          const x1 = 110 + Math.cos(angle) * 86;
-          const y1 = 110 + Math.sin(angle) * 86;
-          const x2 = 110 + Math.cos(angle) * 96;
-          const y2 = 110 + Math.sin(angle) * 96;
-          return (
-            <line
-              key={threshold}
-              x1={x1}
-              y1={y1}
-              x2={x2}
-              y2={y2}
-              stroke="currentColor"
-              strokeWidth="2"
-              className="text-slate-500 dark:text-slate-300"
-            />
-          );
-        })}
-      </svg>
-      <div className="relative z-10 flex flex-col items-center text-center">
-        <span className="mb-2 inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
-          <span className={`h-1.5 w-1.5 rounded-full ${loading ? 'animate-pulse bg-amber-400' : 'bg-emerald-400'}`} />
-          Model estimate
+    <div className="w-full py-2">
+      <div className="mb-6 flex items-end justify-between gap-4 border-b border-slate-200 pb-5 dark:border-white/10">
+        <div>
+          <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Estimated probability</p>
+          <motion.span
+            key={result?.riskPercent ?? 'waiting'}
+            initial={{ opacity: 0.65, y: 3 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mt-1 block font-display text-5xl font-extrabold tracking-[-0.06em] text-[#252C2A] tabular-nums dark:text-[#F5F3EC] sm:text-[58px]"
+          >
+            {result ? `${percent.toFixed(1)}%` : '—'}
+          </motion.span>
+        </div>
+        <span className={`mb-1 border px-3 py-2 text-[9px] font-bold uppercase tracking-[0.14em] ${style.surface}`}>
+          {loading ? 'Calculating' : result ? `${level} · ${style.label}` : 'Awaiting result'}
         </span>
-        <motion.span
-          key={result?.riskPercent ?? 'waiting'}
-          initial={{ opacity: 0.65, y: 3 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="font-display text-5xl font-extrabold tracking-[-0.06em] text-slate-950 tabular-nums dark:text-white sm:text-[58px]"
+      </div>
+
+      <div className="relative h-14">
+        <div className="absolute left-0 right-0 top-3 grid h-3 grid-cols-[30%_30%_40%] border border-black/10 dark:border-white/10">
+          <div className="bg-[#A9B9A5]" />
+          <div className="bg-[#D6A94F]" />
+          <div className="bg-[#C66A4A]" />
+        </div>
+        <motion.div
+          className="absolute top-0 z-10 h-12 w-[2px] bg-[#252C2A] dark:bg-[#F5F3EC]"
+          initial={{ left: '0%' }}
+          animate={{ left: `${percent}%` }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         >
-          {result ? `${percent.toFixed(1)}%` : '—'}
-        </motion.span>
-        <span className={`mt-2 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] ${
-          result?.riskLevel === 'HIGH'
-            ? 'border-rose-300/60 bg-rose-50 text-rose-700 dark:border-rose-400/25 dark:bg-rose-500/10 dark:text-rose-300'
-            : result?.riskLevel === 'MEDIUM'
-              ? 'border-amber-300/60 bg-amber-50 text-amber-800 dark:border-amber-400/25 dark:bg-amber-500/10 dark:text-amber-300'
-              : 'border-emerald-300/60 bg-emerald-50 text-emerald-800 dark:border-emerald-400/25 dark:bg-emerald-500/10 dark:text-emerald-300'
-        }`}>
-          <span className={`h-1.5 w-1.5 rounded-full ${result?.riskLevel === 'HIGH' ? 'bg-rose-500' : result?.riskLevel === 'MEDIUM' ? 'bg-amber-500' : 'bg-emerald-500'}`} />
-          {result ? `${result.riskLevel} · ${risk.label}` : 'Awaiting result'}
-        </span>
-        <span className="mt-3 text-[10px] text-slate-500 dark:text-slate-400">Probability of G3 below 10 / 20</span>
+          <div className="absolute -top-1 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border border-white/70" style={{ backgroundColor: style.color }} />
+        </motion.div>
+        {[0, 30, 60, 100].map((tick) => (
+          <span
+            key={tick}
+            className="absolute top-9 -translate-x-1/2 font-mono text-[9px] text-slate-500 dark:text-slate-400"
+            style={{ left: tick === 0 ? '0%' : tick === 100 ? '100%' : `${tick}%`, transform: tick === 0 ? 'none' : tick === 100 ? 'translateX(-100%)' : 'translateX(-50%)' }}
+          >
+            {tick}
+          </span>
+        ))}
+      </div>
+      <div className="mt-1 grid grid-cols-3 text-[9px] font-bold uppercase tracking-[0.12em]">
+        <span className="text-[#3F6F5C] dark:text-[#A9B9A5]">Low · &lt;30</span>
+        <span className="text-center text-[#8A6A23] dark:text-[#E2C978]">Medium · 30–59.9</span>
+        <span className="text-right text-[#A44F35] dark:text-[#D1886D]">High · 60–100</span>
       </div>
     </div>
   );
@@ -348,7 +335,7 @@ export default function LivePredictPage() {
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 px-5 py-4 dark:border-white/[0.08] sm:px-6">
               <div>
                 <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-indigo-700 dark:text-indigo-300">Input studio · 01</p>
-                <h2 className="mt-1 font-display text-base font-extrabold tracking-tight text-slate-950 dark:text-white">Build an early-indicator profile</h2>
+                <h2 className="mt-1 font-display text-base font-extrabold tracking-tight text-slate-950 dark:text-white">Early Indicator Input Workspace</h2>
                 <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">Adjust values, then run the live model.</p>
               </div>
               <button
@@ -476,7 +463,7 @@ export default function LivePredictPage() {
             <div className="relative flex items-center justify-between gap-3 border-b border-slate-200/80 px-5 py-4 dark:border-white/[0.08]">
               <div>
                 <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-indigo-700 dark:text-indigo-300">Risk intelligence · output</p>
-                <h2 className="mt-1 font-display text-sm font-extrabold text-slate-950 dark:text-white">Live model estimate</h2>
+                <h2 className="mt-1 font-display text-sm font-extrabold text-slate-950 dark:text-white">Risk Probability Spectrum</h2>
               </div>
               <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[9px] font-bold ${loading ? 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-300/20 dark:bg-amber-500/10 dark:text-amber-200' : 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-300/20 dark:bg-emerald-500/10 dark:text-emerald-200'}`}>
                 <span className={`h-1.5 w-1.5 rounded-full ${loading ? 'animate-pulse bg-amber-500' : 'bg-emerald-500'}`} />
@@ -484,7 +471,7 @@ export default function LivePredictPage() {
               </span>
             </div>
             <div className="px-4 pb-4 pt-3 sm:px-6">
-              <ProbabilityOrbit result={result} loading={loading} />
+              <ProbabilitySpectrum result={result} loading={loading} />
               <div className="mt-2 grid grid-cols-3 overflow-hidden rounded-xl border border-slate-200 bg-slate-50/80 dark:border-white/[0.08] dark:bg-white/[0.025]">
                 {[
                   { title: 'LOW', range: '< 30%', color: 'text-emerald-700 dark:text-emerald-300' },
@@ -504,7 +491,7 @@ export default function LivePredictPage() {
             <div className="border-b border-slate-200/80 px-5 py-4 dark:border-white/[0.08]">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-indigo-600 dark:text-indigo-300" />
-                <h2 className="font-display text-sm font-extrabold text-slate-950 dark:text-white">Understanding this prediction</h2>
+                <h2 className="font-display text-sm font-extrabold text-slate-950 dark:text-white">What the Model Is Telling Us</h2>
               </div>
               <p className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">A plain-language reading of the current model output</p>
             </div>
@@ -525,7 +512,7 @@ export default function LivePredictPage() {
               {result?.topReasons?.length > 0 && (
                 <div className="border-t border-slate-100 pt-4 dark:border-white/[0.07]">
                   <div className="mb-3 flex items-center justify-between">
-                    <h3 className="text-[9px] font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">Leading model contributions</h3>
+                    <h3 className="text-[9px] font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">Risk Influence Analysis</h3>
                     <span className="text-[9px] text-slate-400">Signed impact</span>
                   </div>
                   <ContributionBars reasons={result.topReasons} />
@@ -535,7 +522,7 @@ export default function LivePredictPage() {
               <div className="rounded-xl border border-cyan-200/80 bg-cyan-50/65 p-3.5 dark:border-cyan-300/15 dark:bg-cyan-500/[0.05]">
                 <div className="mb-2 flex items-center gap-2">
                   <HeartPulse className="h-3.5 w-3.5 text-cyan-800 dark:text-cyan-300" />
-                  <h3 className="text-[10px] font-extrabold text-cyan-950 dark:text-cyan-100">Support ideas to consider</h3>
+                  <h3 className="text-[10px] font-extrabold text-cyan-950 dark:text-cyan-100">Academic Support Opportunities</h3>
                 </div>
                 <ul className="space-y-1.5">
                   {recommendations.map((idea) => (

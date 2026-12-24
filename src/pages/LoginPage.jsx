@@ -21,6 +21,7 @@ import {
   registerAccount,
   forgotPasswordRequest,
   setStoredToken,
+  loginDemoAccount,
 } from '../lib/api.js';
 import { PROJECT_INFO } from '../lib/constants.js';
 import BrandMark from '../components/BrandMark.jsx';
@@ -86,28 +87,30 @@ export default function LoginPage({ onAuthSuccess, theme, onToggleTheme }) {
     }
   };
 
-  const fillDemo = (demoEmail, demoPass) => {
-    setMode('login');
-    setEmail(demoEmail);
-    setPassword(demoPass);
+  const enterDemo = async (demoKey) => {
+    setLoading(true);
     setError('');
-    setSuccess('Demo credentials filled — click Sign In to continue.');
+    setSuccess('');
+    try {
+      const res = await loginDemoAccount(demoKey);
+      setStoredToken(res.token, true);
+      setSuccess(res.message);
+      setTimeout(() => onAuthSuccess(res.user), 300);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <div className="login-shell relative flex min-h-screen w-full overflow-hidden bg-slate-50 text-slate-900 transition-colors dark:bg-[#060d1f] dark:text-white">
-      {/* Ambient full-page glows */}
-      <div className="pointer-events-none fixed -left-32 -top-32 h-[520px] w-[520px] rounded-full bg-royal-600/10 blur-[120px] animate-pulse-glow dark:bg-royal-600/25" />
-      <div className="pointer-events-none fixed -bottom-40 right-1/4 h-[520px] w-[520px] rounded-full bg-radar-purple/10 blur-[130px] animate-pulse-glow dark:bg-radar-purple/20" />
-
-      {/* LEFT SECTION — Dark Analytics Showcase */}
-      <section className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-gradient-to-br from-[#071128] via-[#0c1d42] to-[#1a1347] p-12 lg:flex xl:w-[55%] xl:p-16">
-        {/* Subtle dot grid */}
+    <div className="login-shell relative flex min-h-screen w-full overflow-hidden bg-[#F5F3EC] text-[#252C2A] transition-colors dark:bg-[#14231F] dark:text-[#F5F3EC]">
+      <section className="relative hidden w-1/2 flex-col justify-between overflow-hidden border-r border-[#D9D6CB] bg-[#173F35] p-12 lg:flex xl:w-[55%] xl:p-16">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.12]"
           style={{
-            backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(147,197,253,0.75) 1px, transparent 0)',
-            backgroundSize: '28px 28px',
+            backgroundImage: 'linear-gradient(rgba(245,243,236,.28) 1px, transparent 1px), linear-gradient(90deg, rgba(245,243,236,.28) 1px, transparent 1px)',
+            backgroundSize: '34px 34px',
           }}
         />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-px bg-gradient-to-b from-transparent via-white/15 to-transparent" />
@@ -255,7 +258,7 @@ export default function LoginPage({ onAuthSuccess, theme, onToggleTheme }) {
         <motion.div
           initial={false}
           animate={{ y: 0 }}
-          className="login-card w-full max-w-md rounded-3xl border border-slate-200 bg-white/95 p-7 shadow-2xl backdrop-blur-2xl transition-colors dark:border-white/15 dark:bg-[#0d182f]/95 sm:p-9"
+          className="login-card w-full max-w-md border-y-2 border-[#173F35] bg-[#FFFFFF] p-7 shadow-[18px_18px_0_rgba(169,185,165,.28)] backdrop-blur-sm transition-colors dark:border-[#A9B9A5] dark:bg-[#1C2E28] sm:p-9"
         >
           {/* Logo & heading */}
           <div className="mb-6 flex items-center justify-between">
@@ -286,7 +289,7 @@ export default function LoginPage({ onAuthSuccess, theme, onToggleTheme }) {
                 onClick={() => { setMode('login'); setError(''); setSuccess(''); }}
                 className={`rounded-lg py-2 text-xs font-bold transition ${
                   mode === 'login'
-                    ? 'bg-gradient-to-r from-royal-600 to-indigo-600 text-white shadow'
+                    ? 'bg-[#173F35] text-white shadow-none'
                     : 'text-slate-600 hover:text-navy-900 dark:text-slate-400 dark:hover:text-white'
                 }`}
               >
@@ -297,7 +300,7 @@ export default function LoginPage({ onAuthSuccess, theme, onToggleTheme }) {
                 onClick={() => { setMode('register'); setError(''); setSuccess(''); }}
                 className={`rounded-lg py-2 text-xs font-bold transition ${
                   mode === 'register'
-                    ? 'bg-gradient-to-r from-royal-600 to-indigo-600 text-white shadow'
+                    ? 'bg-[#173F35] text-white shadow-none'
                     : 'text-slate-600 hover:text-navy-900 dark:text-slate-400 dark:hover:text-white'
                 }`}
               >
@@ -436,7 +439,7 @@ export default function LoginPage({ onAuthSuccess, theme, onToggleTheme }) {
             <button
               type="submit"
               disabled={loading}
-              className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-royal-600 via-indigo-600 to-radar-purple px-5 py-3 text-sm font-bold text-white shadow-lg shadow-royal-900/50 transition duration-200 hover:scale-[1.01] hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
+              className="group flex w-full items-center justify-center gap-2 rounded-none border border-[#173F35] bg-[#173F35] px-5 py-3 text-sm font-bold text-white shadow-none transition hover:bg-[#295447] active:translate-y-px disabled:opacity-60"
             >
               {loading ? (
                 <>
@@ -466,48 +469,36 @@ export default function LoginPage({ onAuthSuccess, theme, onToggleTheme }) {
             )}
           </form>
 
-          {/* Documented Demo Credentials (strictly separate from production auth) */}
+          {/* Secure demo entry — no public password disclosure */}
           {mode === 'login' && (
-            <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-white/10 dark:bg-navy-950/55">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-royal-700 dark:text-blue-300">
-                  Demo Login Credentials
-                </span>
-                <span className="rounded bg-emerald-100 px-1.5 py-0.5 font-mono text-[9px] text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">
-                  Server verified
-                </span>
+            <div className="mt-6 border-t border-slate-200 pt-5 dark:border-white/10">
+              <div className="mb-3 flex items-end justify-between gap-3">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#173F35] dark:text-[#DCE7DD]">Presentation access</p>
+                  <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">Open a server-verified demo session.</p>
+                </div>
+                <span className="rounded-full border border-emerald-200 px-2 py-1 text-[9px] font-bold text-emerald-700 dark:border-emerald-300/20 dark:text-emerald-300">Server verified</span>
               </div>
-              <div className="mt-2.5 grid grid-cols-1 gap-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <button
                   type="button"
-                  onClick={() => fillDemo('varshini@riskradar.edu', 'RadarDemo2026!')}
-                  className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-left transition hover:border-royal-400/50 hover:bg-royal-50 dark:border-white/10 dark:bg-white/[0.05] dark:hover:bg-royal-500/15"
+                  onClick={() => enterDemo('student')}
+                  disabled={loading}
+                  className="rounded-none border-l-2 border-[#173F35] bg-[#ECEADE] px-3 py-3 text-left transition hover:bg-[#DCE7DD] disabled:opacity-60 dark:border-[#A9B9A5] dark:bg-white/[0.05] dark:hover:bg-white/[0.08]"
                 >
-                  <p className="text-[11px] font-bold text-navy-900 dark:text-white">Student Analyst</p>
-                  <p className="break-all font-mono text-[10px] leading-relaxed text-blue-700 dark:text-blue-200">
-                    <span>Email: </span><span>varshini@riskradar.edu</span>
-                  </p>
-                  <p className="break-all font-mono text-[10px] leading-relaxed text-slate-700 dark:text-slate-300">
-                    <span>Password: </span><span>RadarDemo2026!</span>
-                  </p>
+                  <p className="text-[11px] font-bold text-[#252C2A] dark:text-white">Student Analyst</p>
+                  <p className="mt-1 text-[9px] text-slate-500 dark:text-slate-400">Enter demo workspace</p>
                 </button>
                 <button
                   type="button"
-                  onClick={() => fillDemo('faculty@riskradar.edu', 'FacultyFDS2026!')}
-                  className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-left transition hover:border-violet-400/50 hover:bg-violet-50 dark:border-white/10 dark:bg-white/[0.05] dark:hover:bg-violet-500/15"
+                  onClick={() => enterDemo('faculty')}
+                  disabled={loading}
+                  className="rounded-none border-l-2 border-[#C66A4A] bg-[#F5F3EC] px-3 py-3 text-left transition hover:bg-[#F0E7DD] disabled:opacity-60 dark:border-[#D1886D] dark:bg-white/[0.05] dark:hover:bg-white/[0.08]"
                 >
-                  <p className="text-[11px] font-bold text-navy-900 dark:text-white">Faculty Reviewer</p>
-                  <p className="break-all font-mono text-[10px] leading-relaxed text-violet-700 dark:text-violet-200">
-                    <span>Email: </span><span>faculty@riskradar.edu</span>
-                  </p>
-                  <p className="break-all font-mono text-[10px] leading-relaxed text-slate-700 dark:text-slate-300">
-                    <span>Password: </span><span>FacultyFDS2026!</span>
-                  </p>
+                  <p className="text-[11px] font-bold text-[#252C2A] dark:text-white">Faculty Reviewer</p>
+                  <p className="mt-1 text-[9px] text-slate-500 dark:text-slate-400">Enter review workspace</p>
                 </button>
               </div>
-              <p className="mt-2 text-[10px] text-slate-600 dark:text-slate-400">
-                Select a demo to fill the form. Credentials are checked by the server; passwords are stored as salted scrypt hashes.
-              </p>
             </div>
           )}
         </motion.div>

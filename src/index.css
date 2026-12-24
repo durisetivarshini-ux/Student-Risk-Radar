@@ -4,21 +4,25 @@
 
 :root {
   color-scheme: light;
-  --page-bg: #f3f6fc;
-  --surface: #ffffff;
-  --surface-muted: #f8fafc;
-  --surface-subtle: #f1f5f9;
-  --border: #dbe3ee;
-  --border-subtle: #e8eef6;
-  --text-primary: #0f1e3a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --sidebar-bg: #ffffff;
-  --chart-axis: #475569;
-  --chart-grid: #dbe3ee;
+  --page-bg: #F5F3EC;
+  --surface: #FFFFFF;
+  --surface-muted: #ECEADE;
+  --surface-subtle: #DCE7DD;
+  --border: #D9D6CB;
+  --border-subtle: #E7E3D8;
+  --text-primary: #252C2A;
+  --text-secondary: #4D5752;
+  --text-muted: #69736E;
+  --brand: #173F35;
+  --sage: #A9B9A5;
+  --terracotta: #C66A4A;
+  --amber: #D6A94F;
+  --sidebar-bg: #173F35;
+  --chart-axis: #4D5752;
+  --chart-grid: #D9D6CB;
   --chart-tooltip-bg: rgba(255, 255, 255, 0.98);
-  --chart-tooltip-border: #dbe3ee;
-  --chart-tooltip-text: #0f1e3a;
+  --chart-tooltip-border: #D9D6CB;
+  --chart-tooltip-text: #252C2A;
   --tree-risk-surface: #fef2f2;
   --tree-safe-surface: #ecfdf5;
   --tree-node-label: #1e293b;
@@ -30,21 +34,25 @@
 
 .dark {
   color-scheme: dark;
-  --page-bg: #081120;
-  --surface: #101b2d;
-  --surface-muted: #121f33;
-  --surface-subtle: #18263b;
-  --border: #28374d;
-  --border-subtle: #202f44;
-  --text-primary: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-muted: #a7b4c8;
-  --sidebar-bg: #0b1526;
-  --chart-axis: #c1cddd;
-  --chart-grid: #34445b;
-  --chart-tooltip-bg: rgba(16, 27, 45, 0.98);
-  --chart-tooltip-border: #34445b;
-  --chart-tooltip-text: #f1f5f9;
+  --page-bg: #14231F;
+  --surface: #1C2E28;
+  --surface-muted: #22372F;
+  --surface-subtle: #2A4037;
+  --border: #41564E;
+  --border-subtle: #345047;
+  --text-primary: #F5F3EC;
+  --text-secondary: #DCE7DD;
+  --text-muted: #BAC7BC;
+  --brand: #A9B9A5;
+  --sage: #A9B9A5;
+  --terracotta: #D1886D;
+  --amber: #D6A94F;
+  --sidebar-bg: #10231D;
+  --chart-axis: #DCE7DD;
+  --chart-grid: #41564E;
+  --chart-tooltip-bg: rgba(28, 46, 40, 0.98);
+  --chart-tooltip-border: #41564E;
+  --chart-tooltip-text: #F5F3EC;
   --tree-risk-surface: #3b2028;
   --tree-safe-surface: #14342d;
   --tree-node-label: #f1f5f9;
@@ -63,18 +71,18 @@
   body {
     background-color: var(--page-bg);
     background-image:
-      radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.08) 0px, transparent 50%),
-      radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.07) 0px, transparent 48%),
-      radial-gradient(at 50% 100%, rgba(14, 165, 233, 0.05) 0px, transparent 50%);
+      linear-gradient(rgba(23, 63, 53, 0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(23, 63, 53, 0.018) 1px, transparent 1px);
+    background-size: 32px 32px;
     min-height: 100vh;
     color: var(--text-primary);
   }
   .dark body {
     background-color: var(--page-bg);
     background-image:
-      radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.12) 0px, transparent 48%),
-      radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.11) 0px, transparent 48%),
-      radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
+      linear-gradient(rgba(220, 231, 221, 0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(220, 231, 221, 0.018) 1px, transparent 1px);
+    background-size: 32px 32px;
     color: var(--text-primary);
   }
 }
@@ -423,6 +431,199 @@ input[type='range'].radar-slider::-moz-range-thumb {
   box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
   cursor: pointer;
 }
+
+/* Academic Intelligence Atelier — global visual system */
+.font-display {
+  letter-spacing: -0.025em;
+}
+.glass-panel {
+  background: rgba(245, 243, 236, 0.92);
+  border-color: var(--border);
+  backdrop-filter: blur(18px);
+}
+.dark .glass-panel {
+  background: rgba(20, 35, 31, 0.94);
+  border-color: var(--border);
+}
+.srr-sidebar {
+  background: #173F35 !important;
+  color: #F5F3EC !important;
+  border-color: rgba(245, 243, 236, 0.12) !important;
+}
+.dark .srr-sidebar {
+  background: #10231D !important;
+}
+.light .srr-sidebar {
+  background: #173F35 !important;
+}
+.srr-sidebar .text-slate-300,
+.srr-sidebar .text-slate-400,
+.srr-sidebar .text-slate-500,
+.srr-sidebar .text-slate-600,
+.srr-sidebar .text-slate-700,
+.srr-sidebar .text-slate-800,
+.srr-sidebar .text-slate-300\/85,
+.srr-sidebar .text-slate-400\/70 {
+  color: #C9D4CB !important;
+}
+.srr-sidebar .srr-sidebar-active {
+  background: #F5F3EC !important;
+  color: #173F35 !important;
+  box-shadow: none !important;
+}
+.srr-sidebar .srr-sidebar-active .text-white,
+.srr-sidebar .srr-sidebar-active svg,
+.srr-sidebar .srr-sidebar-active span {
+  color: #173F35 !important;
+}
+.srr-sidebar button:not(.srr-sidebar-active):hover {
+  background: rgba(245, 243, 236, 0.09) !important;
+  color: #FFFFFF !important;
+}
+.srr-sidebar .bg-blue-100,
+.srr-sidebar .bg-emerald-100,
+.srr-sidebar .bg-violet-100,
+.srr-sidebar .bg-slate-100,
+.srr-sidebar .dark\:bg-white\/\[0\.07\] {
+  background: rgba(245, 243, 236, 0.10) !important;
+  color: #F5F3EC !important;
+}
+
+/* Replace old blue/purple surfaces with the atelier palette. */
+.bg-gradient-to-r,
+.bg-gradient-to-br,
+.dark .bg-gradient-to-r,
+.dark .bg-gradient-to-br {
+  --tw-gradient-from: var(--surface) var(--tw-gradient-from-position);
+  --tw-gradient-to: var(--surface) var(--tw-gradient-to-position);
+}
+.from-royal-500,
+.from-royal-600,
+.from-indigo-500,
+.from-indigo-600,
+.from-indigo-700,
+.from-navy-900,
+.from-navy-950,
+.from-violet-500,
+.from-violet-600,
+.from-radar-purple,
+.from-purple-600,
+.from-blue-500,
+.from-blue-600,
+.from-blue-700,
+.from-sky-600,
+.from-cyan-500 {
+  --tw-gradient-from: #173F35 var(--tw-gradient-from-position) !important;
+}
+.via-royal-600,
+.via-indigo-600,
+.via-navy-900,
+.via-violet-600,
+.via-sky-200,
+.via-blue-300,
+.via-cyan-500 {
+  --tw-gradient-stops: var(--tw-gradient-from), #295447 var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+}
+.to-indigo-500,
+.to-indigo-600,
+.to-indigo-950,
+.to-radar-purple,
+.to-violet-600,
+.to-purple-600,
+.to-blue-50,
+.to-blue-700,
+.to-cyan-500,
+.to-cyan-600,
+.to-violet-300,
+.to-violet-700 {
+  --tw-gradient-to: #C66A4A var(--tw-gradient-to-position) !important;
+}
+
+.text-royal-700,
+.text-royal-600,
+.text-blue-700,
+.text-blue-800,
+.text-indigo-700,
+.text-violet-700,
+.text-violet-900,
+.text-purple-700,
+.dark .text-blue-300,
+.dark .text-indigo-300,
+.dark .text-violet-300 {
+  color: #173F35 !important;
+}
+.dark .text-royal-700,
+.dark .text-royal-600,
+.dark .text-blue-700,
+.dark .text-blue-800,
+.dark .text-indigo-700,
+.dark .text-violet-700,
+.dark .text-violet-900,
+.dark .text-purple-700,
+.dark .text-blue-300,
+.dark .text-indigo-300,
+.dark .text-violet-300 {
+  color: #DCE7DD !important;
+}
+.text-navy-900,
+.dark .text-navy-900 {
+  color: var(--text-primary) !important;
+}
+
+.bg-white,
+.bg-white\/95,
+.bg-white\/90,
+.bg-white\/80,
+.bg-white\/70,
+.bg-white\/60,
+.bg-white\/50 {
+  background-color: var(--surface) !important;
+}
+.bg-slate-50,
+.bg-slate-50\/60,
+.bg-slate-50\/70,
+.bg-slate-50\/80,
+.bg-slate-100,
+.bg-slate-100\/70 {
+  background-color: var(--surface-muted) !important;
+}
+.border-slate-200,
+.border-slate-200\/80,
+.border-slate-200\/90,
+.border-slate-100,
+.border-slate-300,
+.border-blue-100,
+.border-indigo-100,
+.border-indigo-200,
+.border-violet-100,
+.border-white\/10,
+.border-white\/15,
+.border-white\/20 {
+  border-color: var(--border) !important;
+}
+
+input[type='range'].radar-slider {
+  height: 3px;
+  background: var(--border);
+}
+input[type='range'].radar-slider::-webkit-slider-thumb {
+  background: #173F35;
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 2px #A9B9A5;
+}
+.dark input[type='range'].radar-slider::-webkit-slider-thumb {
+  background: #DCE7DD;
+  box-shadow: 0 0 0 2px #577C70;
+}
+input[type='range'].radar-slider::-moz-range-thumb {
+  background: #173F35;
+  border: 2px solid var(--surface);
+}
+
+.recharts-cartesian-grid line { stroke: var(--chart-grid); }
+.recharts-cartesian-axis-tick-value,
+.recharts-cartesian-axis-tick text,
+.recharts-legend-item-text { fill: var(--chart-axis); color: var(--chart-axis); }
 
 @media print {
   aside,

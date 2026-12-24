@@ -62,6 +62,9 @@ async function request(path, options = {}) {
 export function loginUser(payload) {
   return request('/auth/login', { method: 'POST', body: JSON.stringify(payload) });
 }
+export function loginDemoAccount(demoKey) {
+  return request(`/auth/demo/${encodeURIComponent(demoKey)}`, { method: 'POST' });
+}
 export function registerAccount(payload) {
   return request('/auth/register', { method: 'POST', body: JSON.stringify(payload) });
 }
