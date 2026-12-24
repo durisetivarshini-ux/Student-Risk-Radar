@@ -127,7 +127,7 @@ function ProbabilitySpectrum({ result, loading }) {
       : { color: '#3F6F5C', label: 'Lower estimated risk', surface: 'border-[#A9B9A5] bg-[#DCE7DD] text-[#173F35] dark:border-[#577C70] dark:bg-[#29483D] dark:text-[#DCE7DD]' };
 
   return (
-    <div className="w-full py-2">
+    <div className="w-full py-2" role="status" aria-live="polite">
       <div className="mb-6 flex items-end justify-between gap-4 border-b border-slate-200 pb-5 dark:border-white/10">
         <div>
           <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Estimated probability</p>
@@ -255,6 +255,11 @@ export default function LivePredictPage() {
   const handleSubmit = (event) => {
     event.preventDefault();
     runPrediction(form);
+    if (window.innerWidth < 1280) {
+      window.requestAnimationFrame(() => {
+        document.getElementById('risk-result-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
   };
 
   const recommendations = recommendationIdeas(form);
@@ -446,7 +451,7 @@ export default function LivePredictPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-700 via-indigo-600 to-violet-600 px-5 py-3.5 text-xs font-extrabold tracking-wide text-white shadow-lg shadow-indigo-950/15 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-indigo-950/20 disabled:cursor-wait disabled:opacity-70"
+                className="group flex w-full items-center justify-center gap-2 rounded-none border border-[#173F35] bg-[#173F35] px-5 py-3.5 text-xs font-extrabold tracking-wide text-white shadow-none transition hover:bg-[#295447] disabled:cursor-wait disabled:opacity-70 dark:border-[#A9B9A5] dark:bg-[#A9B9A5] dark:text-[#10231D] dark:hover:bg-[#DCE7DD]"
               >
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Radar className="h-4 w-4" />}
                 {loading ? 'Running the trained model…' : 'Run live prediction'}
@@ -458,7 +463,7 @@ export default function LivePredictPage() {
         </form>
 
         <div className="order-1 space-y-5 xl:sticky xl:top-20 xl:order-2">
-          <section className="relative isolate overflow-hidden rounded-[26px] border border-indigo-200/70 bg-white shadow-[0_24px_65px_-34px_rgba(24,35,81,.45)] dark:border-indigo-300/15 dark:bg-[#101a2d]">
+          <section id="risk-result-panel" className="relative isolate overflow-hidden border-y-2 border-[#173F35] bg-white shadow-none dark:border-[#A9B9A5] dark:bg-[#101a2d]">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-indigo-50/90 to-transparent dark:from-indigo-500/[0.08]" />
             <div className="relative flex items-center justify-between gap-3 border-b border-slate-200/80 px-5 py-4 dark:border-white/[0.08]">
               <div>
