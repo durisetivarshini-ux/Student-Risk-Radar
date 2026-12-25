@@ -162,11 +162,14 @@ function SidebarContent({ activePage, onNavigate, onClose, collapsed, onToggleCo
         </SidebarSection>
 
         <SidebarSection label="02 · Project" collapsed={collapsed}>
-          <SidebarItem item={{ id: 'introduction', label: 'Project Introduction', icon: 'BookOpen' }} activePage={activePage} collapsed={collapsed} onNavigate={navigate} />
-          <SidebarItem item={{ id: 'explorer', label: 'Dataset Explorer', icon: 'Database' }} activePage={activePage} collapsed={collapsed} onNavigate={navigate} />
+          <SidebarItem item={{ id: 'introduction', label: 'Project', icon: 'BookOpen' }} activePage={activePage} collapsed={collapsed} onNavigate={navigate} />
         </SidebarSection>
 
-        <SidebarSection label="03 · Data Workflow" collapsed={collapsed}>
+        <SidebarSection label="03 · Dataset" collapsed={collapsed}>
+          <SidebarItem item={{ id: 'explorer', label: 'Dataset', icon: 'Database' }} activePage={activePage} collapsed={collapsed} onNavigate={navigate} />
+        </SidebarSection>
+
+        <SidebarSection label="04 · Data Workflow" collapsed={collapsed}>
           {collapsed ? (
             <SidebarItem item={{ id: 'cleaning', label: 'Data Workflow', icon: 'GitBranch' }} activePage={activePage} collapsed={collapsed} onNavigate={() => navigate('cleaning')} />
           ) : (
@@ -206,13 +209,15 @@ function SidebarContent({ activePage, onNavigate, onClose, collapsed, onToggleCo
           )}
         </SidebarSection>
 
-        <SidebarSection label="04 · Intelligence" collapsed={collapsed}>
-          <SidebarItem item={{ id: 'dashboard', label: 'Student Risk Dashboard', icon: 'LayoutDashboard' }} activePage={activePage} collapsed={collapsed} onNavigate={navigate} />
-          <SidebarItem item={{ id: 'predict', label: 'Live Risk Prediction', icon: 'Radar' }} activePage={activePage} collapsed={collapsed} onNavigate={navigate} />
-          <SidebarItem item={{ id: 'models', label: 'Model & Evaluation', icon: 'BrainCircuit' }} activePage={activePage} collapsed={collapsed} onNavigate={navigate} />
+        <SidebarSection label="05 · Risk Prediction" collapsed={collapsed}>
+          <SidebarItem item={{ id: 'predict', label: 'Risk Prediction', icon: 'Radar' }} activePage={activePage} collapsed={collapsed} onNavigate={navigate} />
         </SidebarSection>
 
-        <SidebarSection label="05 · Insights" collapsed={collapsed}>
+        <SidebarSection label="06 · Models" collapsed={collapsed}>
+          <SidebarItem item={{ id: 'models', label: 'Models & Evaluation', icon: 'BrainCircuit' }} activePage={activePage} collapsed={collapsed} onNavigate={navigate} />
+        </SidebarSection>
+
+        <SidebarSection label="07 · Insights" collapsed={collapsed}>
           {collapsed ? (
             <SidebarItem item={{ id: 'insights', label: 'Insights & Reports', icon: 'Lightbulb' }} activePage={activePage} collapsed={collapsed} onNavigate={() => navigate('insights')} />
           ) : (

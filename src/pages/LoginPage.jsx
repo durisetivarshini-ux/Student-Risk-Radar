@@ -226,12 +226,8 @@ export default function LoginPage({ onAuthSuccess, theme, onToggleTheme }) {
           </div>
         </div>
 
-        {/* Footer attribution */}
-        <div className="relative z-10 flex items-center justify-between border-t border-white/10 pt-5 text-xs text-slate-400">
-          <span>
-            Built by <strong className="text-white">{PROJECT_INFO.studentName}</strong> ({PROJECT_INFO.regNumber})
-          </span>
-          <span>{PROJECT_INFO.className} · FDS</span>
+        <div className="relative z-10 border-t border-white/10 pt-5 text-xs text-slate-400">
+          <span>Foundation of Data Science · Academic Analytics Project</span>
         </div>
       </section>
 

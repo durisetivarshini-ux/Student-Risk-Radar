@@ -17,7 +17,7 @@ import Topbar from './components/Topbar.jsx';
 import StudentProfileModal from './components/StudentProfileModal.jsx';
 
 import LoginPage from './pages/LoginPage.jsx';
-import OverviewPage from './pages/OverviewPage.jsx';
+import CleanOverviewPage from './pages/CleanOverviewPage.jsx';
 import IntroductionPage from './pages/IntroductionPage.jsx';
 import DatasetExplorerPage from './pages/DatasetExplorerPage.jsx';
 import DataCleaningPage from './pages/DataCleaningPage.jsx';
@@ -26,7 +26,6 @@ import EdaPage from './pages/EdaPage.jsx';
 import VisualizationsPage from './pages/VisualizationsPage.jsx';
 import ModelsPage from './pages/ModelsPage.jsx';
 import ModelEvaluationPage from './pages/ModelEvaluationPage.jsx';
-import DashboardPage from './pages/DashboardPage.jsx';
 import LivePredictPage from './pages/LivePredictPage.jsx';
 import InsightsPage from './pages/InsightsPage.jsx';
 import EthicsPage from './pages/EthicsPage.jsx';
@@ -209,7 +208,7 @@ export default function App() {
     switch (activePage) {
       case 'overview':
         return (
-          <OverviewPage
+          <CleanOverviewPage
             dashboard={fullDashboard}
             models={models}
             onNavigate={handleNavigate}
@@ -260,16 +259,9 @@ export default function App() {
         return <ModelEvaluationPage models={models} loading={modelsLoading} />;
       case 'dashboard':
         return (
-          <DashboardPage
-            dashboard={dashboard}
+          <CleanOverviewPage
+            dashboard={fullDashboard}
             models={models}
-            insightsData={insightsData}
-            loading={dashboardLoading}
-            error={dashboardError}
-            filters={filters}
-            onChangeFilters={handleChangeFilters}
-            onRetry={() => loadFilteredDashboard(filters)}
-            onSelectStudent={setSelectedStudentId}
             onNavigate={handleNavigate}
           />
         );
@@ -297,7 +289,7 @@ export default function App() {
         );
       default:
         return (
-          <OverviewPage
+          <CleanOverviewPage
             dashboard={fullDashboard}
             models={models}
             onNavigate={handleNavigate}

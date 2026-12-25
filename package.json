@@ -11,7 +11,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "start": "node server/index.js",
-    "test:ml": "node server/validate.js"
+    "test:ml": "node server/validate.js",
+    "test:predictions": "node server/predictionChecks.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

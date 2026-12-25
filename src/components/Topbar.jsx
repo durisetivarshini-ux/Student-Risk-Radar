@@ -135,7 +135,7 @@ export default function Topbar({
       <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
         <button
           onClick={() => onNavigate('predict')}
-          className="hidden items-center gap-1.5 rounded-xl bg-gradient-to-r from-royal-600 to-radar-purple px-3 py-1.5 text-xs font-bold text-white shadow-sm transition hover:brightness-110 sm:inline-flex"
+          className="hidden items-center gap-1.5 rounded-lg border border-[#173F35] bg-[#173F35] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#295447] sm:inline-flex"
         >
           <Radar className="h-3.5 w-3.5" />
           Live Radar

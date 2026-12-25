@@ -76,20 +76,13 @@ export const FACULTY_WORKFLOW = [
  */
 export const NAV_ITEMS = [
   { id: 'overview', label: 'Overview', icon: 'Home', section: 'Overview' },
-  { id: 'introduction', label: 'Project Introduction', icon: 'BookOpen', section: 'Project' },
-  { id: 'explorer', label: 'Dataset Explorer', icon: 'Database', section: 'Project' },
-  { id: 'cleaning', label: 'Data Cleaning', icon: 'ShieldCheck', section: 'Data Workflow' },
-  { id: 'transformation', label: 'Data Transformation', icon: 'Sliders', section: 'Data Workflow' },
-  { id: 'eda', label: 'Exploratory Data Analysis', icon: 'SearchCheck', section: 'Data Workflow' },
-  { id: 'visualizations', label: 'Data Visualizations', icon: 'BarChart3', section: 'Data Workflow' },
-  { id: 'final-dataset', label: 'Final Dataset', icon: 'TableProperties', section: 'Data Workflow' },
-  { id: 'dashboard', label: 'Student Risk Dashboard', icon: 'LayoutDashboard', section: 'Intelligence' },
-  { id: 'predict', label: 'Live Risk Prediction', icon: 'Radar', section: 'Intelligence' },
-  { id: 'models', label: 'Model & Evaluation', icon: 'BrainCircuit', section: 'Intelligence' },
-  { id: 'insights', label: 'Insights & Reports', icon: 'Lightbulb', section: 'Insights' },
-  { id: 'ethics', label: 'Responsible AI', icon: 'Scale', section: 'Insights' },
-  { id: 'about', label: 'Report & Conclusion', icon: 'FileText', section: 'Insights' },
-  { id: 'account', label: 'My Account', icon: 'UserRound', section: 'Profile' },
+  { id: 'introduction', label: 'Project', icon: 'BookOpen', section: 'Project' },
+  { id: 'explorer', label: 'Dataset', icon: 'Database', section: 'Dataset' },
+  { id: 'cleaning', label: 'Data Workflow', icon: 'GitBranch', section: 'Data Workflow' },
+  { id: 'predict', label: 'Risk Prediction', icon: 'Radar', section: 'Risk Prediction' },
+  { id: 'models', label: 'Models & Evaluation', icon: 'BrainCircuit', section: 'Models & Evaluation' },
+  { id: 'insights', label: 'Insights & Reports', icon: 'Lightbulb', section: 'Insights & Reports' },
+  { id: 'account', label: 'My Account', icon: 'UserRound', section: 'My Account' },
 ];
 
 export const DEFAULT_FILTERS = {
