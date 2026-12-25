@@ -44,9 +44,14 @@ export const LEVEL_META = {
 export const PROJECT_INFO = {
   title: 'Student Risk Radar',
   subtitle: 'An Early Warning System for At-Risk Students',
-  studentName: 'Duriseti Varshini',
-  studentNameUpper: 'DURISETI VARSHINI',
-  regNumber: '252U1R5040',
+  groupName: 'Learning Group - 2',
+  teamMembers: [
+    { name: 'Duriseti Varshini', regNumber: '252U1R5040' },
+    { name: 'Bollina Nithya Sri', regNumber: '252U1R5028' },
+    { name: 'Kakumani Charitha', regNumber: '252U1R5062' },
+    { name: 'Dadi Hemkesh', regNumber: '252U1R5034' },
+    { name: 'Illendula Manish', regNumber: '252U1R5054' },
+  ],
   className: 'CSE-AIDE-2A/106',
   subject: 'Foundation of Data Science',
   kaggleLink: 'https://www.kaggle.com/datasets/uciml/student-alcohol-consumption',

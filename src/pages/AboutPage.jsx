@@ -98,15 +98,18 @@ export default function AboutPage() {
             <p className="mt-1 text-sm text-blue-200">{PROJECT_INFO.subtitle}</p>
 
             <dl className="mt-6 space-y-3 border-t border-white/15 pt-4 text-sm">
-              <div className="flex justify-between gap-2">
-                <dt className="text-slate-300">Student Name</dt>
-                <dd className="font-bold text-white">{PROJECT_INFO.studentName}</dd>
+              <div>
+                <dt className="text-slate-300">{PROJECT_INFO.groupName}</dt>
+                <dd className="mt-2 space-y-1.5 text-xs">
+                  {PROJECT_INFO.teamMembers.map((member) => (
+                    <div key={member.regNumber} className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-white">{member.name}</span>
+                      <span className="font-mono font-bold text-blue-200">{member.regNumber}</span>
+                    </div>
+                  ))}
+                </dd>
               </div>
-              <div className="flex justify-between gap-2">
-                <dt className="text-slate-300">Registration Number</dt>
-                <dd className="font-mono font-bold text-blue-200">{PROJECT_INFO.regNumber}</dd>
-              </div>
-              <div className="flex justify-between gap-2">
+              <div className="flex justify-between gap-2 border-t border-white/10 pt-2.5">
                 <dt className="text-slate-300">Class / Section</dt>
                 <dd className="font-bold text-white">{PROJECT_INFO.className}</dd>
               </div>

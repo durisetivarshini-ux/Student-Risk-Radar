@@ -21,7 +21,6 @@ import {
   registerAccount,
   forgotPasswordRequest,
   setStoredToken,
-  loginDemoAccount,
 } from '../lib/api.js';
 import { PROJECT_INFO } from '../lib/constants.js';
 import BrandMark from '../components/BrandMark.jsx';
@@ -87,22 +86,6 @@ export default function LoginPage({ onAuthSuccess, theme, onToggleTheme }) {
     }
   };
 
-  const enterDemo = async (demoKey) => {
-    setLoading(true);
-    setError('');
-    setSuccess('');
-    try {
-      const res = await loginDemoAccount(demoKey);
-      setStoredToken(res.token, true);
-      setSuccess(res.message);
-      setTimeout(() => onAuthSuccess(res.user), 300);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
     <div className="login-shell relative flex min-h-screen w-full overflow-hidden bg-[#F5F3EC] text-[#252C2A] transition-colors dark:bg-[#14231F] dark:text-[#F5F3EC]">
       <section className="relative hidden w-1/2 flex-col justify-between overflow-hidden border-r border-[#D9D6CB] bg-[#173F35] p-12 lg:flex xl:w-[55%] xl:p-16">
@@ -122,7 +105,7 @@ export default function LoginPage({ onAuthSuccess, theme, onToggleTheme }) {
             <p className="font-display text-xl font-extrabold tracking-tight text-white">
               {PROJECT_INFO.title}
             </p>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-blue-300/80">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C8DACB]">
               Early Warning AI Platform
             </p>
           </div>
@@ -135,7 +118,10 @@ export default function LoginPage({ onAuthSuccess, theme, onToggleTheme }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/25 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold text-blue-200 backdrop-blur-sm">
+            <span
+              style={{ backgroundColor: 'rgba(255, 255, 255, 0.08)', borderColor: 'rgba(245, 243, 236, 0.18)' }}
+              className="inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-semibold text-[#F5F3EC] backdrop-blur-sm"
+            >
               <Sparkles className="h-3.5 w-3.5 text-amber-300" />
               Foundation of Data Science · Commercial Analytics Edition
             </span>
@@ -143,12 +129,12 @@ export default function LoginPage({ onAuthSuccess, theme, onToggleTheme }) {
             <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-white xl:text-5xl">
               Predict Early.
               <br />
-              <span className="bg-gradient-to-r from-blue-400 via-sky-300 to-violet-300 bg-clip-text text-transparent">
+              <span className="text-[#C8DACB]">
                 Support Better.
               </span>
             </h1>
 
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-300">
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-[#D2DDD5]">
               An intelligent early warning system for student academic performance. Detect risk right after the first test using real data and explainable machine learning.
             </p>
           </motion.div>
@@ -159,14 +145,15 @@ export default function LoginPage({ onAuthSuccess, theme, onToggleTheme }) {
               initial={{ y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.5 }}
-              className="animate-float-slow col-span-7 rounded-2xl border border-white/15 bg-white/[0.07] p-5 shadow-2xl backdrop-blur-xl"
+              style={{ backgroundColor: 'rgba(255, 255, 255, 0.07)', borderColor: 'rgba(245, 243, 236, 0.16)' }}
+              className="animate-float-slow col-span-7 rounded-2xl border p-5 shadow-2xl backdrop-blur-xl"
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-semibold text-blue-100">A clearer path to support</p>
-                  <p className="mt-0.5 text-[10px] text-slate-400">Risk tiers guide attention, not decisions</p>
+                  <p className="text-xs font-semibold text-[#F5F3EC]">A clearer path to support</p>
+                  <p className="mt-0.5 text-[10px] text-[#C9D4CB]">Risk tiers guide attention, not decisions</p>
                 </div>
-                <BrainCircuit className="h-4 w-4 text-emerald-400" />
+                <BrainCircuit className="h-4 w-4 text-emerald-300" />
               </div>
               <div className="mt-5 grid gap-2">
                 {[
@@ -174,10 +161,14 @@ export default function LoginPage({ onAuthSuccess, theme, onToggleTheme }) {
                   { label: 'MEDIUM', detail: 'Review contributing signals', color: 'bg-amber-400', labelColor: 'text-amber-300' },
                   { label: 'HIGH', detail: 'Prioritise timely support', color: 'bg-rose-400', labelColor: 'text-rose-300' },
                 ].map((tier) => (
-                  <div key={tier.label} className="flex items-center gap-3 rounded-lg border border-white/[0.08] bg-white/[0.035] px-3 py-2">
+                  <div
+                    key={tier.label}
+                    style={{ backgroundColor: 'rgba(255, 255, 255, 0.05)', borderColor: 'rgba(245, 243, 236, 0.10)' }}
+                    className="flex items-center gap-3 rounded-lg border px-3 py-2"
+                  >
                     <span className={`h-2 w-2 shrink-0 rounded-full ${tier.color}`} />
                     <span className={`w-14 font-mono text-[9px] font-bold ${tier.labelColor}`}>{tier.label}</span>
-                    <span className="text-[10px] text-slate-300">{tier.detail}</span>
+                    <span className="text-[10px] text-[#E5ECE6]">{tier.detail}</span>
                   </div>
                 ))}
               </div>
@@ -187,18 +178,22 @@ export default function LoginPage({ onAuthSuccess, theme, onToggleTheme }) {
               initial={{ y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.35, duration: 0.5 }}
-              className="animate-float-delayed col-span-5 flex flex-col justify-between rounded-2xl border border-white/15 bg-gradient-to-br from-royal-600/25 to-violet-600/25 p-5 shadow-2xl backdrop-blur-xl"
+              style={{ backgroundColor: 'rgba(255, 255, 255, 0.09)', borderColor: 'rgba(245, 243, 236, 0.18)' }}
+              className="animate-float-delayed col-span-5 flex flex-col justify-between rounded-2xl border p-5 shadow-2xl backdrop-blur-xl"
             >
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-blue-200">Built for educators</span>
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#DCE7DD]">Built for educators</span>
                 <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
               </div>
               <div className="my-4">
                 <p className="font-display text-xl font-extrabold leading-tight text-white">Explainable signals.</p>
-                <p className="mt-1 text-xs leading-relaxed text-blue-100/80">Early academic indicators help teams focus attention where it may matter most.</p>
+                <p className="mt-1 text-xs leading-relaxed text-[#D2DDD5]">Early academic indicators help teams focus attention where it may matter most.</p>
               </div>
-              <div className="flex items-center gap-1.5 rounded-lg bg-white/10 px-2.5 py-1.5 text-[10px] font-semibold text-emerald-300">
-                <ShieldCheck className="h-3.5 w-3.5" />
+              <div
+                style={{ backgroundColor: 'rgba(255, 255, 255, 0.10)' }}
+                className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[10px] font-semibold text-emerald-300"
+              >
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
                 Human-centred early intervention
               </div>
             </motion.div>
@@ -208,18 +203,27 @@ export default function LoginPage({ onAuthSuccess, theme, onToggleTheme }) {
               initial={{ y: 8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.5 }}
-              className="col-span-12 flex flex-wrap items-center gap-3 text-xs text-slate-300"
+              className="col-span-12 flex flex-wrap items-center gap-3 text-xs text-[#DCE7DD]"
             >
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1">
+              <span
+                style={{ backgroundColor: 'rgba(255, 255, 255, 0.07)', borderColor: 'rgba(245, 243, 236, 0.14)' }}
+                className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1"
+              >
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                 Real academic dataset
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1">
-                <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+              <span
+                style={{ backgroundColor: 'rgba(255, 255, 255, 0.07)', borderColor: 'rgba(245, 243, 236, 0.14)' }}
+                className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#A9B9A5]" />
                 Early-term indicators
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1">
-                <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />
+              <span
+                style={{ backgroundColor: 'rgba(255, 255, 255, 0.07)', borderColor: 'rgba(245, 243, 236, 0.14)' }}
+                className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D1886D]" />
                 Explainable contributing factors
               </span>
             </motion.div>
@@ -270,7 +274,7 @@ export default function LoginPage({ onAuthSuccess, theme, onToggleTheme }) {
                 {mode === 'login'
                   ? 'Sign in to access Student Risk Radar analytics.'
                   : mode === 'register'
-                  ? 'Register a local analyst account (scrypt hashed).'
+                  ? 'Create your account to access Student Risk Radar analytics.'
                   : 'Enter your account email to request a reset link.'}
               </p>
             </div>
@@ -464,39 +468,6 @@ export default function LoginPage({ onAuthSuccess, theme, onToggleTheme }) {
               </button>
             )}
           </form>
-
-          {/* Secure demo entry — no public password disclosure */}
-          {mode === 'login' && (
-            <div className="mt-6 border-t border-slate-200 pt-5 dark:border-white/10">
-              <div className="mb-3 flex items-end justify-between gap-3">
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#173F35] dark:text-[#DCE7DD]">Presentation access</p>
-                  <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">Open a server-verified demo session.</p>
-                </div>
-                <span className="rounded-full border border-emerald-200 px-2 py-1 text-[9px] font-bold text-emerald-700 dark:border-emerald-300/20 dark:text-emerald-300">Server verified</span>
-              </div>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <button
-                  type="button"
-                  onClick={() => enterDemo('student')}
-                  disabled={loading}
-                  className="rounded-none border-l-2 border-[#173F35] bg-[#ECEADE] px-3 py-3 text-left transition hover:bg-[#DCE7DD] disabled:opacity-60 dark:border-[#A9B9A5] dark:bg-white/[0.05] dark:hover:bg-white/[0.08]"
-                >
-                  <p className="text-[11px] font-bold text-[#252C2A] dark:text-white">Student Analyst</p>
-                  <p className="mt-1 text-[9px] text-slate-500 dark:text-slate-400">Enter demo workspace</p>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => enterDemo('faculty')}
-                  disabled={loading}
-                  className="rounded-none border-l-2 border-[#C66A4A] bg-[#F5F3EC] px-3 py-3 text-left transition hover:bg-[#F0E7DD] disabled:opacity-60 dark:border-[#D1886D] dark:bg-white/[0.05] dark:hover:bg-white/[0.08]"
-                >
-                  <p className="text-[11px] font-bold text-[#252C2A] dark:text-white">Faculty Reviewer</p>
-                  <p className="mt-1 text-[9px] text-slate-500 dark:text-slate-400">Enter review workspace</p>
-                </button>
-              </div>
-            </div>
-          )}
         </motion.div>
       </section>
     </div>

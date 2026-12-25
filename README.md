@@ -2,7 +2,14 @@
 
 A full-stack Data Science web application transforming the **Foundation of Data Science** project into a modern, interactive analytics platform.
 
-**Student:** DURISETI VARSHINI · **Reg No:** 252U1R5040 · **Class:** CSE-AIDE-2A/106 · **Subject:** Foundation of Data Science
+**Learning Group - 2:**
+- Duriseti Varshini - 252U1R5040
+- Bollina Nithya Sri - 252U1R5028
+- Kakumani Charitha - 252U1R5062
+- Dadi Hemkesh - 252U1R5034
+- Illendula Manish - 252U1R5054
+
+**Class:** CSE-AIDE-2A/106 · **Subject:** Foundation of Data Science
 
 ## Features & Official Faculty Workflow
 

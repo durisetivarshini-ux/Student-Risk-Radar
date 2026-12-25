@@ -29,7 +29,9 @@ import {
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
-const CSV_PATH = path.join(ROOT_DIR, 'data', 'final_dataset.csv');
+const CSV_PATH = fs.existsSync(path.join(process.cwd(), 'data', 'final_dataset.csv'))
+  ? path.join(process.cwd(), 'data', 'final_dataset.csv')
+  : path.join(ROOT_DIR, 'data', 'final_dataset.csv');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 
 const app = express();
@@ -66,7 +68,7 @@ app.post('/api/auth/login', (req, res) => {
   }
   const user = authenticateUser(email, password);
   if (!user) {
-    return res.status(401).json({ error: 'Invalid email or password. Try the demo credentials below.' });
+    return res.status(401).json({ error: 'Invalid email or password. If you are new here, switch to the Register tab to create an account.' });
   }
   const token = signToken(user, Boolean(remember));
   setAuthCookie(res, token, Boolean(remember));
@@ -156,7 +158,9 @@ app.put('/api/auth/profile', requireAuth, (req, res) => {
 
   const result = updateUserProfile(req.user.id, { name: cleanName, email });
   if (result.error) return res.status(409).json({ error: result.error });
-  return res.json({ message: 'Profile updated successfully.', user: sanitizeUser(result.user) });
+  const token = signToken(result.user, false);
+  setAuthCookie(res, token, false);
+  return res.json({ message: 'Profile updated successfully.', token, user: sanitizeUser(result.user) });
 });
 
 app.post('/api/auth/change-password', requireAuth, (req, res) => {
@@ -467,7 +471,10 @@ if (fs.existsSync(DIST_DIR)) {
   });
 }
 
-app.listen(PORT, () => {
+export { app };
+
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
   console.log(`[Student Risk Radar API] Listening on http://localhost:${PORT}`);
   console.log(
     `[Dataset] Loaded ${dataset.rows.length} records × ${dataset.headers.length} columns (missing: ${dataset.validation.missingCells}, dups: ${dataset.validation.duplicateRows})`
@@ -476,4 +483,5 @@ app.listen(PORT, () => {
   console.log(
     `[ML Ready] Logistic Regression test acc=${(lr.accuracy * 100).toFixed(1)}%, 5-fold CV=${(lr.cvAccuracy * 100).toFixed(1)}% | CSV risk_percent MAE=${mlEngine.summary.csvParity.meanAbsDiffPercent}%`
   );
-});
+  });
+}

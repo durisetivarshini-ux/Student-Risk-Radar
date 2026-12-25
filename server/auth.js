@@ -1,16 +1,25 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const USERS_FILE = path.join(__dirname, '..', 'data', 'users.json');
+const USERS_FILE = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'student-risk-radar-users.json')
+  : path.join(__dirname, '..', 'data', 'users.json');
 
-// Secret key persisted in memory or env (use JWT_SECRET / SESSION_SECRET in production)
+// Use SESSION_SECRET env var in production. On Vercel without a configured secret,
+// derive a stable fallback per project so sessions survive across warm serverless instances.
 const SESSION_SECRET =
   process.env.SESSION_SECRET ||
-  crypto.randomBytes(32).toString('hex');
+  (process.env.VERCEL
+    ? crypto
+        .createHash('sha256')
+        .update(`student-risk-radar:${process.env.VERCEL_PROJECT_ID || process.env.VERCEL_URL || 'default'}`)
+        .digest('hex')
+    : crypto.randomBytes(32).toString('hex'));
 
 const TOKEN_TTL_MS = 1000 * 60 * 60 * 12; // 12 hours
 const REMEMBER_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
@@ -117,6 +126,10 @@ export function signToken(user, remember = false) {
     email: user.email,
     name: user.name,
     role: user.role,
+    regNumber: user.regNumber || '—',
+    className: user.className || '—',
+    isDemo: Boolean(user.isDemo),
+    createdAt: user.createdAt,
     exp: Date.now() + (remember ? REMEMBER_TTL_MS : TOKEN_TTL_MS),
   };
   const body = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
@@ -232,23 +245,41 @@ export function requireAuth(req, res, next) {
     return res.status(401).json({ error: 'Authentication required. Please sign in.' });
   }
   const user = findUserById(payload.sub);
-  if (!user) {
-    return res.status(401).json({ error: 'Session user not found. Please sign in again.' });
+  if (user) {
+    req.user = sanitizeUser(user);
+    return next();
   }
-  req.user = sanitizeUser(user);
-  return next();
+  // On Vercel serverless, ephemeral /tmp may reset across cold starts.
+  // The token itself is HMAC-SHA256 verified and unexpired, so hydrate safely.
+  if (process.env.VERCEL && payload.email && payload.name) {
+    req.user = {
+      id: payload.sub,
+      name: payload.name,
+      email: payload.email,
+      role: payload.role || 'Student Analyst',
+      regNumber: payload.regNumber || '—',
+      className: payload.className || '—',
+      isDemo: Boolean(payload.isDemo),
+      status: 'Active',
+      createdAt: payload.createdAt || null,
+    };
+    return next();
+  }
+  return res.status(401).json({ error: 'Session user not found. Please sign in again.' });
 }
 
 export function setAuthCookie(res, token, remember = false) {
   const maxAge = Math.floor((remember ? REMEMBER_TTL_MS : TOKEN_TTL_MS) / 1000);
+  const secureFlag = process.env.VERCEL ? '; Secure' : '';
   res.setHeader(
     'Set-Cookie',
-    `srr_token=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}`
+    `srr_token=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Lax${secureFlag}; Max-Age=${maxAge}`
   );
 }
 
 export function clearAuthCookie(res) {
-  res.setHeader('Set-Cookie', 'srr_token=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0');
+  const secureFlag = process.env.VERCEL ? '; Secure' : '';
+  res.setHeader('Set-Cookie', `srr_token=; Path=/; HttpOnly; SameSite=Lax${secureFlag}; Max-Age=0`);
 }
 
 // Initialize store eagerly on import
